@@ -1155,8 +1155,8 @@ var KPI = (function () {
   var TETC = {}; for (var tb in TET) TET[tb].forEach(function (c) { TETC[c] = tb; });
   function rulesFor(ym) { if (ym >= '2026-12') return { cv: 37, lppcMin: 1, focus1: 0, focus1Rate: 0.17, focus2: 35, f1: 'coffee', noTea: true, f1n: 'Trận Xanh · Cà phê các loại (MOQ) · 17% MCP', f2n: 'Trận Vàng · Tea 365 lài vị chanh 450ml/500ml (MOQ) · 35 ASO' }; return ym >= '2026-11' ? { cv: 26, lppcMin: 1, focus1: 20, focus2: 15, f1: 'tet2', f1n: 'Trận Xanh · KH 3 nhóm ưu tiên mua đủ Chanté NGX Tết + Tea 365 Tết (MOQ, có thể khác đơn)', f2n: 'Trận Vàng · Hạt nêm ngọt thanh xương hầm, mỗi loại ≥6 lẻ/đơn' } : { cv: 21, lppcMin: 4, focus1: 72, focus2: 26, f1: 'obj', f1n: 'Trận Xanh · Trà Búp Non Tea 365', f2n: 'Trận Vàng · Homey Jeju túi 2.9kg' }; }
   var HVG = ['Chanté', 'Chinsu', 'Kokomi', 'Nam Ngư'];
-  /* CV 37 (T12/2026): Turnover, PC, LPPC, ASO_ALL trừ ngành Tea */
-  function isTea(obj, sub) { return sub === 'Tea' || /Tea\s*365|Trà Búp Non/i.test(obj || ''); }
+  /* CV 37 (T12/2026): Turnover, PC, LPPC, ASO_ALL trừ NGÀNH HÀNG Tea (Sub Div 'Tea' – ngành mới; Trà Búp Non Tea 365 thuộc Refreshment Drinks, vẫn tính) */
+  function isTea(obj, sub) { return /^Tea$/i.test(sub || ''); }
   /* CV 517 (T12/2026): thưởng đầu thùng HMP (trừ NET) + thưởng ASO ngành thịt chế biến */
   var B12 = { hpcBrands: /^(Joins|Homey|Chanté)$/i, hpcR: [8000, 9000, 10000], hpcCap: 2340000, meatExcl: /da heo.*mắm tỏi/i, meatMin: 100000, meatR: [[40, 10000], [60, 20000], [80, 30000]], meatCap: 2340000, nppMin: 0.9 };
   function packQty(desc) { var m = String(desc || '').match(/(\d+)\s*(bl|lốc|chai|lon|gói|hộp|túi)/gi), q = 1; (m || []).forEach(function (t) { q *= parseInt(t, 10) || 1; }); return q; }
@@ -1503,9 +1503,9 @@ var KPI = (function () {
       var k = p + '|' + oc + '|' + key;
       var o = od[k] || (od[k] = { p: p, oc: oc, ch: ch, items: {}, f1: false, f2: false, rd: false });
       if (sub === 'Refreshment Drinks') o.rd = true;
-      if (RU.noTea && isTea(obj, sub)) { if (/lài vị chanh/i.test(norm(x[I['ITEM_DESC']]))) (F2X[p] || (F2X[p] = {}))[oc] = 1; continue; }
+      if (RU.noTea && isTea(obj, sub)) continue;
       o.items[item] = sub; if (obj === FOCUS1_OBJ) o.tea = true;
-      if (RU.f1 === 'coffee') { if (sub === 'Coffee') o.f1 = true; }
+      if (RU.f1 === 'coffee') { if (sub === 'Coffee') o.f1 = true; if (obj === FOCUS1_OBJ && /lài vị chanh/i.test(norm(x[I['ITEM_DESC']]))) o.f2 = true; }
       else if (RU.f1 === 'obj') { if (obj === FOCUS1_OBJ) o.f1 = true; if (FOCUS2_CODES.indexOf(item) >= 0) o.f2 = true; }
       else { if (TETC[item]) { var tk = p + '|' + oc; /* CV26: Chanté Tết + Tea 365 Tết trong tháng, có thể khác đơn, dòng hàng đạt MOQ */ (tetB[tk] || (tetB[tk] = {}))[TETC[item]] = 1; } if (/xương hầm cô đặc/i.test(norm(x[I['ITEM_DESC']])) && (!pcsCol || num(x[I[pcsCol]]) >= 6)) o.f2 = true; }
     }
@@ -2994,14 +2994,14 @@ function vTH12(){var sc=rpScope(),L=sc.L,B=KPI.B12,np=(M.reps[0]&&M.reps[0].p12|
       '<td class="gs">'+dec(p.hpc.cases||0,1)+'</td><td>'+(hl?'M'+hl+' · '+int(B.hpcR[hl-1]/1000)+'k/thùng':'<span class="t-mu">chưa đạt 100%</span>')+'</td><td><b>'+vnd0(p.hpc.b)+'</b></td>'+
       '<td class="gs">'+p.meat.n+'</td><td>'+(ml?'M'+ml+' · '+int(B.meatR[ml-1][1]/1000)+'k/ASO':'<span class="t-mu">'+(p.meat.n<40?'thiếu '+(40-p.meat.n)+' ASO':'')+'</span>')+(ml&&p.p0<0.95?' <small class="t-bad">(DS &lt;95%)</small>':'')+'</td><td><b>'+vnd0(p.meat.b)+'</b></td>'+
       '<td class="gs">'+(p.p0>1.03?vnd0(p.ovr):'<span class="t-mu">—</span>')+'</td><td class="gs"><b class="t-pu">'+vnd0(p.total+r.bonus)+'</b></td></tr>'};
-  var tb='<div class="rp-tw"><table class="rp-t"><tr><th rowspan="2" style="text-align:left">ĐDKD</th><th colspan="3" class="g gs" style="background:#1d4ed8">Doanh số (trừ Tea) · CT đầu tháng</th><th colspan="3" class="g gs" style="background:#0d9488">Đầu thùng HMP (trừ NET)</th><th colspan="3" class="g gs" style="background:#db2777">ASO Thịt chế biến (đơn ≥100k)</th><th rowspan="2" class="gs">Thưởng vượt<br><small>NPP chi</small></th><th rowspan="2" class="gs">Tổng thưởng<br><small>KPI + CT</small></th></tr>'+
+  var tb='<div class="rp-tw"><table class="rp-t"><tr><th rowspan="2" style="text-align:left">ĐDKD</th><th colspan="3" class="g gs" style="background:#1d4ed8">Doanh số (trừ ngành Tea) · CT đầu tháng</th><th colspan="3" class="g gs" style="background:#0d9488">Đầu thùng HMP (trừ NET)</th><th colspan="3" class="g gs" style="background:#db2777">ASO Thịt chế biến (đơn ≥100k)</th><th rowspan="2" class="gs">Thưởng vượt<br><small>NPP chi</small></th><th rowspan="2" class="gs">Tổng thưởng<br><small>KPI + CT</small></th></tr>'+
     '<tr><th class="gs">CT đầu tháng</th><th>TH</th><th>%</th><th class="gs">Số thùng</th><th>Mức</th><th>Thưởng</th><th class="gs">ASO</th><th>Mức</th><th>Thưởng</th></tr>';
   teams().forEach(function(s){var R=repsOf(s).filter(function(r){return L.indexOf(r)>=0});if(!R.length)return;
     tb+='<tr class="rp-team"><td style="text-align:left"><b>'+esc(teamName(s))+'</b></td><td class="gs" colspan="9"></td><td class="gs"><b>'+vnd0(sum(R,function(p){return p.ovr}))+'</b></td><td class="gs"><b>'+vnd0(sum(R,function(p){return p.total})+R.reduce(function(a,r){return a+r.bonus},0))+'</b></td></tr>';R.forEach(function(r){tb+=row(r)})});
   tb+='</table></div>';
   h+=rpSec('th12b',3,'#0d9488','Thưởng chương trình tháng '+M.month+' (CV 517) & thưởng vượt chỉ tiêu',tb);
   h+=rpSec('th12c',4,'#64748b','Cách tính và lưu ý','<div class="rp-card"><div class="rp-note" style="font-size:.84rem;line-height:1.6">'+
-    '<b>KPI lương (CV 37, từ T12/2026):</b> Doanh số, PC, LPPC, ASO tổng đều <b>trừ ngành Tea (Trà Búp Non Tea 365)</b>; chỉ tiêu doanh số cũng đã trừ phần Tea trong file Target. '+
+    '<b>KPI lương (CV 37, từ T12/2026):</b> Doanh số, PC, LPPC, ASO tổng đều <b>trừ ngành hàng Tea</b> (ngành mới, Sub Div “Tea”; <b>Trà Búp Non Tea 365 thuộc ngành Giải khát nên vẫn tính bình thường</b>). '+
     '<b>Trận Xanh</b> = ASO cà phê các loại đạt MOQ, chỉ tiêu 17% MCP. <b>Trận Vàng</b> = ASO Tea 365 lài vị chanh 450ml/500ml đạt MOQ, 35 ASO/ĐDKD. LPPC 4,5 (1,8tr) / 4,7 (2tr), Meat 3,8. Mẫu số (MCP) khóa ngày 25/11.<br>'+
     '<b>Thưởng vượt chỉ tiêu (NPP chi):</b> NPP đạt ≥100% và ĐDKD đạt >103% chỉ tiêu <b>đầu tháng</b> → 2% × (doanh số – chỉ tiêu), tối đa 2.000.000đ.<br>'+
     '<b>Đầu thùng HMP (CV 517):</b> Joins, Homey, Chanté (trừ NET). NPP ≥90% và ĐDKD ≥100% chỉ tiêu đầu tháng: M1 100–<105% 8.000đ/thùng · M2 105–<110% 9.000đ · M3 ≥110% 10.000đ; tối đa 2.340.000đ. Số thùng tính trên dòng bán (không tính hàng tặng).<br>'+
