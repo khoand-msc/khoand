@@ -3130,16 +3130,15 @@ function vCMP(){var D=cmpData();if(!D)return'<div class="rp">'+rpTop('T12 so T11
   var card=function(col,t,v11,v12,money,sub){var d=v12-v11;return'<div class="rp-card" style="border-top:3px solid '+col+'"><div style="font-weight:800;color:#13234d;font-size:.9rem">'+t+'</div><div style="font-size:1.45rem;font-weight:900;color:'+col+';line-height:1.3">'+(money?tr1(v12)+' tr':int(v12))+'</div><div class="rp-cs" style="margin:0">T11: '+(money?tr1(v11)+' tr':int(v11))+' · <b class="'+(d>=0?'t-good':'t-bad')+'">'+(d>=0?'+':'−')+(money?tr1(Math.abs(d))+' tr':int(Math.abs(d)))+(v11?' ('+(d>=0?'+':'−')+dec(Math.abs(d/v11)*100,1)+'%)':'')+'</b>'+(sub?'<br>'+sub:'')+'</div></div>'};
   var h='<div class="rp">'+rpTop('T12 SO VỚI T11 – Những thay đổi cần nắm','Chỉ tiêu, KPI lương, chương trình thưởng, hội viên, combo, MCP · T11 = chỉ tiêu chốt áp dụng & số thực hiện cả tháng · T12 = chỉ tiêu đầu tháng 12 & danh sách mới nhất');
   /* 1. tổng quan */
-  h+=rpSec('cm1',1,'#1e6fe6','Tổng quan thay đổi','<div class="rp-g4">'+
+  h+=rpSec('cm1',1,'#1e6fe6','Tổng quan thay đổi','<div class="rp-g3">'+
     card('#1e6fe6','Chỉ tiêu doanh số NPP',T11,T12,true,'TH T11: '+tr1(A11)+' tr → T12 cần <b>'+(A11?dec(T12/A11*100,1):'—')+'%</b> so với TH T11'+(D.M12.rules&&D.M12.rules.noTea?' · T12 trừ ngành Tea':''))+
-    card('#0d9488','KH trong MCP',MC11,MC12,false,'T12 khóa MCP ngày 25/11')+
     card('#7c3aed','KH hội viên',HV11,HV12,false,'Mới '+int(D.hvIn)+' · ra '+int(D.hvOut)+' · CT nền tăng '+int(D.hvUp)+' / giảm '+int(D.hvDn)+' KH')+
     card('#ea580c','KH combo (lượt KH × chương trình)',CB11,CB12,false,'')+'</div>'+
     '<div class="rp-card"><div style="color:#334155;font-size:.86rem;line-height:1.65"><b>Điểm mới chính T12:</b><br>'+
     '• <b>KPI lương CV 37:</b> Doanh số, PC_BT, ASO tổng và LPPC <b>trừ ngành Tea</b> (ngành mới; Tea 365 vẫn tính). Trận Xanh = <b>Cà phê các loại 17% MCP</b> (T11: SP Tết 20 ASO). Trận Vàng = <b>Tea 365 lài vị chanh 35 ASO</b> (T11: Hạt nêm ngọt thanh xương hầm 15 ASO). Bỏ nhóm ưu tiên Trận Xanh.<br>'+
     '• <b>Thưởng CV 517:</b> Đầu thùng HMP (Joins/Homey/Chanté) và ASO Thịt chế biến thay cho Mì NPP, Combo xốt Chinsu, Homey, Meat % doanh số của T11.<br>'+
     '• <b>Hội viên:</b> 4 nhãn trọng điểm đổi sang <b>Bupnon TEA365, Omachi, Vinacafe, Wake up 247</b> (T11: Chanté, Chinsu, Kokomi, Nam Ngư).<br>'+
-    '• <b>Combo OFF 800K:</b> 100K từ 4 nhãn mới <b>Omachi, Vinacafe, Wake up 247, Bupnon TEA365</b> (T11: Chinsu, Nam Ngư, Kokomi, Chanté). Combo ON và Nhà hàng giữ điều kiện, đổi mã chương trình.</div></div>');
+    '• <b>Combo OFF 800K:</b> 100K từ 4 nhãn mới <b>Omachi, Vinacafe, Wake up 247, Bupnon TEA365</b> (T11: Chinsu, Nam Ngư, Kokomi, Chanté).</div></div>');
   /* 2. chỉ tiêu doanh số */
   var c2=function(R){var a=sum(R,t11),b=sum(R,t12),x=sum(R,a11);return'<td class="gs">'+tr1(a)+'</td><td>'+tr1(x)+'</td><td>'+(a?pl(x/a):'—')+'</td><td class="gs"><b>'+tr1(b)+'</b></td><td>'+dl(a,b,true)+'</td><td>'+(x?'<b>'+dec(b/x*100,1)+'%</b>':'—')+'</td><td>'+tr1(b/(D.M12.total||26))+'</td>'};
   h+=rpSec('cm2',2,'#0f9d76','Chỉ tiêu doanh số theo Team / ĐDKD','<div class="rp-ban">Chỉ tiêu doanh số T12 so với T11 <small>(Triệu)</small></div><div class="rp-filt"><button data-rpexp="cm2|1">Mở hết ĐDKD</button><button data-rpexp="cm2|0">Thu gọn</button><button class="rp-snapbtn" data-snap="cm2" data-snapt="Chỉ tiêu doanh số T12 so T11">📷 Chụp ảnh bảng</button></div>'+
@@ -3155,9 +3154,9 @@ function vCMP(){var D=cmpData();if(!D)return'<div class="rp">'+rpTop('T12 so T11
   /* 4. chỉ tiêu KPI */
   var kt=function(m,k){return function(p){var r=m[p];return r&&r.k[k]?r.k[k].t||0:0}};
   var KK=[['pcbt','PC_BT'],['pcon','PC_ON'],['aso','ASO tổng'],['f1','Trận Xanh'],['f2','Trận Vàng']];
-  var c4=function(R){return'<td class="gs">'+int(sum(R,mn(D.mc11,function(x){return x.n})))+'</td><td><b>'+int(sum(R,mn(D.mc12,function(x){return x.n})))+'</b></td>'+KK.map(function(q){var a=sum(R,kt(D.r11,q[0])),b=sum(R,kt(D.r12,q[0]));return'<td class="gs">'+int(a)+'</td><td><b>'+int(b)+'</b></td><td>'+dl(a,b)+'</td>'}).join('')};
-  h+=rpSec('cm4',4,'#db2777','Chỉ tiêu KPI lương theo Team / ĐDKD','<div class="rp-ban">MCP và chỉ tiêu KPI T12 so với T11</div><div class="rp-filt"><button data-rpexp="cm4|1">Mở hết ĐDKD</button><button data-rpexp="cm4|0">Thu gọn</button><button class="rp-fbtn" data-rpfocus="cm4">'+(ui.rpFocus==='cm4'?'✕ Thoát Focus':'⛶ Focus xem full')+'</button><button class="rp-snapbtn" data-snap="cm4" data-snapt="Chỉ tiêu KPI T12 so T11">📷 Chụp ảnh bảng</button></div>'+
-    '<div class="rp-tw"><table class="rp-t"><tr><th rowspan="2">Team / ĐDKD</th><th colspan="2" class="g gs" style="background:#0d9488">KH MCP</th>'+KK.map(function(q){return'<th colspan="3" class="g gs" style="background:#475569">'+q[1]+'</th>'}).join('')+'</tr><tr><th class="gs">T11</th><th>T12</th>'+KK.map(function(){return'<th class="gs">T11</th><th>T12</th><th>+/−</th>'}).join('')+'</tr>'+rpRows(c4,{key:'cm4'})+'</table></div>'+
+  var c4=function(R){return KK.map(function(q){var a=sum(R,kt(D.r11,q[0])),b=sum(R,kt(D.r12,q[0]));return'<td class="gs">'+int(a)+'</td><td><b>'+int(b)+'</b></td><td>'+dl(a,b)+'</td>'}).join('')};
+  h+=rpSec('cm4',4,'#db2777','Chỉ tiêu KPI lương theo Team / ĐDKD','<div class="rp-ban">Chỉ tiêu KPI T12 so với T11</div><div class="rp-filt"><button data-rpexp="cm4|1">Mở hết ĐDKD</button><button data-rpexp="cm4|0">Thu gọn</button><button class="rp-fbtn" data-rpfocus="cm4">'+(ui.rpFocus==='cm4'?'✕ Thoát Focus':'⛶ Focus xem full')+'</button><button class="rp-snapbtn" data-snap="cm4" data-snapt="Chỉ tiêu KPI T12 so T11">📷 Chụp ảnh bảng</button></div>'+
+    '<div class="rp-tw"><table class="rp-t"><tr><th rowspan="2">Team / ĐDKD</th>'+KK.map(function(q){return'<th colspan="3" class="g gs" style="background:#475569">'+q[1]+'</th>'}).join('')+'</tr><tr>'+KK.map(function(){return'<th class="gs">T11</th><th>T12</th><th>+/−</th>'}).join('')+'</tr>'+rpRows(c4,{key:'cm4'})+'</table></div>'+
     '<div class="rp-note">PC_BT = 65% call OFF, PC_ON = 50% call ON, ASO tổng = 80% MCP (cả 2 tháng). Trận Xanh T11 = 20 ASO SP Tết → T12 = 17% MCP cà phê các loại. Trận Vàng T11 = 15 ASO Hạt nêm ngọt thanh → T12 = 35 ASO Tea 365 lài vị chanh.</div>');
   /* 5. quy định KPI lương */
   var R5=[['Doanh số (Turnover)','Tổng doanh số','Tổng doanh số <b>trừ ngành Tea</b>','5.600.000'],
@@ -3165,9 +3164,7 @@ function vCMP(){var D=cmpData();if(!D)return'<div class="rp">'+rpTop('T12 so T11
     ['LPPC (OFF + ON)','Trừ Meat, Bia · mức 4,5 / 4,7','Trừ Meat, Bia, Tea · mức 4,5 / 4,7 (Tea 365 vẫn tính)','1.800.000 / 2.000.000'],
     ['ASO_ALL','80% MCP, tổng SP Masan','80% MCP, tổng SP Masan <b>trừ Tea</b>','1.040.000'],
     ['ASO_Focus – Trận Xanh','SP Tết, 20 ASO, ưu tiên quầy trưng bày Tết / VIP 3–5','<b>Cà phê các loại</b> đạt MOQ · <b>17% MCP</b> · bỏ nhóm ưu tiên','1.000.000 (90%: 800.000)'],
-    ['ASO_Focus_2 – Trận Vàng','Hạt nêm Chinsu ngọt thanh xương hầm 170/400/900gr · 15 ASO','<b>Tea 365 lài vị chanh 450ml / 500ml</b> · <b>35 ASO</b>','800.000 (90%: 640.000)'],
-    ['PC_ON (L1 ON)','50% call ON','Không đổi','1.500.000'],
-    ['LPPC_Meat','3,8','Không đổi','400.000']];
+    ['ASO_Focus_2 – Trận Vàng','Hạt nêm Chinsu ngọt thanh xương hầm 170/400/900gr · 15 ASO','<b>Tea 365 lài vị chanh 450ml / 500ml</b> · <b>35 ASO</b>','800.000 (90%: 640.000)']];
   h+=rpSec('cm5',5,'#475569','Quy định KPI lương: CV 26 (T11) → CV 37 (T12)','<div class="rp-tw"><table class="rp-t plw"><tr><th>KPI</th><th>Tháng 11 (CV 21 + CV 26)</th><th>Tháng 12 (CV 37)</th><th>Thưởng 100%</th></tr>'+R5.map(function(x){return'<tr class="rp-r"><td style="text-align:left"><b>'+x[0]+'</b></td><td style="text-align:left">'+x[1]+'</td><td style="text-align:left">'+x[2]+'</td><td>'+x[3]+'</td></tr>'}).join('')+'</table></div><div class="rp-note">Tổng lương kinh doanh khi đạt 100% vẫn là 14.540.000 đ. Ngành Tea là ngành hàng mới (Sub Div "Tea"), không phải Trà Búp Non Tea 365.</div>');
   /* 6. chương trình thưởng */
   var R6=[['Ngành Mì (TB 490)','NPP ≥100% CT Mì: 300.000 đ/ĐDKD · ≥110%: 500.000 đ','Không còn'],
@@ -3185,12 +3182,9 @@ function vCMP(){var D=cmpData();if(!D)return'<div class="rp">'+rpTop('T12 so T11
   /* 8. combo */
   var CBN=[['off','Combo OFF'],['on','Combo ON'],['nh','Combo Nhà hàng']];
   var c8=function(R){return CBN.map(function(g){var a=sum(R,mn(D.cb11,function(x){return x[g[0]]})),b=sum(R,mn(D.cb12,function(x){return x[g[0]]}));return'<td class="gs">'+int(a)+'</td><td><b>'+int(b)+'</b></td><td>'+dl(a,b)+'</td>'}).join('')};
-  var R8=[['Combo OFF (KH lẻ L1 OFF)','Bill 800K total Masan, có 100K từ <b>Chinsu, Nam Ngư, Kokomi, Chanté</b> → 1 chai, tối đa 2 chai','Bill 800K total Masan (Food+Bev+Meat, HPC trừ NET), có 100K từ <b>Omachi, Vinacafe, Wake up 247, Bupnon TEA365</b> → 1 chai, tối đa 2 chai'],
-    ['Combo ON (KH L1 ON)','Bill 250K total Bev, có 80K Tea 365 / Wake up 247 Amazon → 1 chai, tối đa 3','Không đổi'],
-    ['Combo Nhà hàng (VIP2 · VIP3)','500K Gia vị có 200K NN siêu tiết kiệm · 400K Gia vị có 32K TTT Nhị Ca → 1 chai','Không đổi điều kiện']];
+  var R8=[['Combo OFF (KH lẻ L1 OFF)','Bill 800K total Masan, có 100K từ <b>Chinsu, Nam Ngư, Kokomi, Chanté</b> → 1 chai, tối đa 2 chai','Bill 800K total Masan (Food+Bev+Meat, HPC trừ NET), có 100K từ <b>Omachi, Vinacafe, Wake up 247, Bupnon TEA365</b> → 1 chai, tối đa 2 chai']];
   h+=rpSec('cm8',8,'#ea580c','Combo đơn hàng','<div class="rp-tw"><table class="rp-t plw"><tr><th>Chương trình</th><th>Tháng 11</th><th>Tháng 12</th></tr>'+R8.map(function(x){return'<tr class="rp-r"><td style="text-align:left"><b>'+x[0]+'</b></td><td style="text-align:left">'+x[1]+'</td><td style="text-align:left">'+x[2]+'</td></tr>'}).join('')+'</table></div>'+
     '<div class="rp-filt" style="margin-top:10px"><button data-rpexp="cm8|1">Mở hết ĐDKD</button><button data-rpexp="cm8|0">Thu gọn</button><button class="rp-snapbtn" data-snap="cm8" data-snapt="Combo T12 so T11">📷 Chụp ảnh bảng</button></div><div class="rp-tw"><table class="rp-t"><tr><th rowspan="2">Team / ĐDKD</th>'+CBN.map(function(g){return'<th colspan="3" class="g gs" style="background:#ea580c">Số KH '+g[1]+'</th>'}).join('')+'</tr><tr>'+CBN.map(function(){return'<th class="gs">T11</th><th>T12</th><th>+/−</th>'}).join('')+'</tr>'+rpRows(c8,{key:'cm8'})+'</table></div>');
-  h+=rpSec('cm9',9,'#64748b','Chưa có dữ liệu T12','<div class="rp-card"><div style="color:#334155;font-size:.86rem;line-height:1.6">Trưng bày, Gắn kết và Sản phẩm tập trung tháng 12 chưa có file. Khi anh gửi, các thay đổi sẽ được bổ sung vào tab này.</div></div>');
   return h+'</div>'}
 /* ---------------- TAB HỘI VIÊN DOANH NHÂN ---------------- */
 var HVK=[0,1.2,1.5,2.0];function hv4(){return KPI.hvgFor(M.year,M.month)}
@@ -3287,9 +3281,9 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-hvb]
 var CBG11=[{k:'off',name:'KH lẻ L1 OFF',sub:'chỉ tiêu < 3tr',gift:'TẶNG 01 CHAI TƯƠNG ỚT 250GR',cond:'khi mua bill <b>800K total Masan</b> trong đó có ít nhất <b>100k từ 04 nhãn hàng trọng điểm</b> (Chinsu, Nam Ngư, Kokomi, Chanté)',max:'Tối đa: 2 suất/đơn',ids:['1-6ZHJRU'],g:'to',col:'#1d4ed8'},
   {k:'on',name:'Total KH L1 ON',sub:'danh sách công ty (KH kênh ON)',gift:'TẶNG 01 CHAI WAKEUP 247',cond:'khi mua bill <b>250K total Bev</b> trong đó có ít nhất <b>80k sp mới</b> (WK247 Amazon, Bupnon 365 các vị)',max:'Tối đa: 3 suất/đơn',ids:['1-6ZHJRV'],g:'wk',col:'#7c3aed'},
   {k:'nh',name:'L2 Quán ăn + Nhà hàng',sub:'VIP2 · VIP3',gift:'TẶNG 01 CHAI TƯƠNG ỚT 250GR',cond:'bill <b>500K total Gia vị</b> có 200K NN STK (KH chưa mua NN STK T8–T10) · hoặc bill <b>400K total Gia vị</b> có 32K TTT Nhị Ca (KH chưa mua TTT Nhị Ca T8–T10)',max:'',ids:['1-6ZHJRW','1-6ZHJRX'],g:'to',col:'#c2410c'}];
-var CBG12=[{k:'off',name:'KH lẻ L1 OFF',sub:'chỉ tiêu < 3tr',gift:'TẶNG 01 CHAI (tối đa 2 chai/đơn)',cond:'khi mua bill <b>800K total Masan</b> (Food + Bev + Meat, HPC trừ NET) trong đó có ít nhất <b>100k từ 04 nhãn hàng trọng điểm</b> (Omachi, Vinacafe, Wake up 247, Bupnon TEA365)',max:'Tối đa: 2 suất/đơn',ids:['1-6BLICL'],g:'to',col:'#1d4ed8'},
+var CBG12=[{k:'off',name:'KH lẻ L1 OFF',sub:'chỉ tiêu < 3tr',gift:'TẶNG 01 CHAI TƯƠNG ỚT 250GR',cond:'khi mua bill <b>800K total Masan</b> (Food + Bev + Meat, HPC trừ NET) trong đó có ít nhất <b>100k từ 04 nhãn hàng trọng điểm</b> (Omachi, Vinacafe, Wake up 247, Bupnon TEA365)',max:'Tối đa: 2 suất/đơn',ids:['1-6BLICL'],g:'to',col:'#1d4ed8'},
   {k:'on',name:'Total KH L1 ON',sub:'danh sách công ty (KH kênh ON)',gift:'TẶNG 01 CHAI WAKEUP 247',cond:'khi mua bill <b>250K total Bev</b> trong đó có ít nhất <b>80k</b> Trà Búp Non Tea 365 các loại hoặc NTL Wake up 247 Amazon 245ml',max:'Tối đa: 3 suất/đơn',ids:['1-6BLICB'],g:'wk',col:'#7c3aed'},
-  {k:'nh',name:'L2 Quán ăn + Nhà hàng',sub:'VIP2 · VIP3',gift:'TẶNG 01 CHAI',cond:'bill <b>500K total Gia vị</b> có 200K Nước mắm Nam Ngư siêu tiết kiệm · hoặc bill <b>400K total Gia vị</b> có 32K Nước tương Tam Thái Tử Nhị Ca',max:'',ids:['1-6BLICM','1-6BLICN'],g:'to',col:'#c2410c'}];
+  {k:'nh',name:'L2 Quán ăn + Nhà hàng',sub:'VIP2 · VIP3',gift:'TẶNG 01 CHAI TƯƠNG ỚT 250GR',cond:'bill <b>500K total Gia vị</b> có 200K Nước mắm Nam Ngư siêu tiết kiệm · hoặc bill <b>400K total Gia vị</b> có 32K Nước tương Tam Thái Tử Nhị Ca',max:'',ids:['1-6BLICM','1-6BLICN'],g:'to',col:'#c2410c'}];
 var CBG=CBG11;function cbgSet(){CBG=M.year*100+M.month>=202612?CBG12:CBG11;return CBG}
 function cbBase(){cbgSet();var C=STATE.combo||{list:[]},MO={},mem={},out={};STATE.mcp.outlets.concat(STATE.mcp.nw||[]).forEach(function(o){MO[o[0]]=o});
   C.list.forEach(function(x){CBG.forEach(function(g){if(g.ids&&g.ids.indexOf(x[2])>=0){(mem[x[0]]||(mem[x[0]]={}))[g.k]=x[1]||((MO[x[0]]||[])[1])}})});
