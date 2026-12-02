@@ -2368,7 +2368,7 @@ function vRep(){
   var mine=STATE.mcp.outlets.filter(function(o){return o[1]===r.pos});
   var INM=STATE.sales.itemNames||{},BG=[['xot','Xốt mỹ vị',/mỹ vị/i],['hm','Homey',/homey/i],['tea','Tea 365',/tea ?365/i]],BUY={};BG.forEach(function(g){BUY[g[0]]={}});
   (r.ol||[]).forEach(function(q){(q[5]||[]).forEach(function(l){var nm=INM[l[0]]||'';BG.forEach(function(g){if(g[2].test(nm))BUY[g[0]][q[0]]=(BUY[g[0]][q[0]]||0)+l[2]})})});
-  var cv26=M.rules&&M.rules.cv===26,defs={aso:['Đơn MOQ',function(o){return!!cov.aso[o[0]]}],f1:[cv26?'Trận Xanh':'ASO Tea 365',function(o){return!!cov.f1[o[0]]}],f2:[cv26?'Trận Vàng':'ASO Homey Jeju',function(o){return!!cov.f2[o[0]]}]};
+  var cv26=M.rules&&M.rules.cv===26,defs={aso:['Đơn MOQ',function(o){return!!cov.aso[o[0]]}],f1:[M.rules&&M.rules.cv>=26?'Trận Xanh':'ASO Tea 365',function(o){return!!cov.f1[o[0]]}],f2:[M.rules&&M.rules.cv>=26?'Trận Vàng':'ASO Homey Jeju',function(o){return!!cov.f2[o[0]]}]};
   var TXG=cv26&&typeof tqGroups==='function'?tqGroups():null,TXI={},TXC={},TXT={};
   if(TXG){Object.keys(TXG.inf).forEach(function(c){if(TXG.inf[c].pos===r.pos)TXI[c]=TXG.inf[c]});var TC={},TT={};(KPI.TET['Chanté']||[]).forEach(function(c){TC[c]=1});(KPI.TET['TEA365']||[]).forEach(function(c){TT[c]=1});var IT=STATE.sales.items||[];
     if(r.tetk){for(var tc in r.tetk){if(r.tetk[tc]&1)TXC[tc]=1;if(r.tetk[tc]&2)TXT[tc]=1}}else(r.ol||[]).forEach(function(q){(q[5]||[]).forEach(function(l){if(l[2]>0){if(TC[IT[l[0]]])TXC[q[0]]=1;if(TT[IT[l[0]]])TXT[q[0]]=1}})});
@@ -3937,7 +3937,8 @@ function c360Panel(x,only){var OK=function(k){return!only||only==='all'||(only==
   if(cb&&OK('cb')){var cl=[];if(cb.mem.off)cl.push(['Combo OFF 800K',cb.gift.off]);if(cb.mem.nh)cl.push(['Combo Gia vị 400K/500K',cb.gift.nh]);if(cb.mem.on)cl.push(['Combo Bev 250K',cb.gift.on]);if(cl.length)out.push(card('c3cb','📦 Combo',cl.map(function(c){return kv(c[0],c[1]?'<span class="t-good">✓ '+c[1]+' chai quà</span>':'<span class="t-bad">chưa có</span>')}).join('')))}
   /* KPI tại quầy */
   var rr=M.reps.filter(function(z){return z.pos===x.pos})[0];if(rr&&rr.covered&&OK('kpi')){var has=function(k){return(rr.covered[k]||[]).indexOf(x.code)>=0};var yn=function(v,t){return v?'<span class="t-good">✓ '+(t||'Có')+'</span>':'<span class="t-bad">Chưa</span>'};
-    out.push(card('c3kpi','📊 KPI tại quầy',kv('Có đơn MOQ (ASO)',yn(has('aso')))+kv('Trận Vàng · HN ngọt thanh ≥6 lẻ',yn(has('f2')))+kv('Trận Xanh · Chanté + Tea 365 Tết',yn(has('f1')))+(x.ch==='ON'?kv('Trà Búp Non Tea 365',yn(has('tea'))):'')))}
+    if(M.rules&&M.rules.cv>=37){var mt=rr.p12&&rr.p12.meat.list.indexOf(x.code)>=0;out.push(card('c3kpi','📊 KPI tại quầy (CV 37 · CV 517)',kv('Có đơn MOQ (ASO · trừ ngành Tea)',yn(has('aso')))+kv('Trận Xanh · Cà phê đạt MOQ',yn(has('f1')))+kv('Trận Vàng · Tea 365 lài vị chanh',yn(has('f2')))+kv('ASO Thịt chế biến · đơn Meat ≥100k',yn(mt))))}
+    else out.push(card('c3kpi','📊 KPI tại quầy',kv('Có đơn MOQ (ASO)',yn(has('aso')))+kv('Trận Vàng · HN ngọt thanh ≥6 lẻ',yn(has('f2')))+kv('Trận Xanh · Chanté + Tea 365 Tết',yn(has('f1')))+(x.ch==='ON'?kv('Trà Búp Non Tea 365',yn(has('tea'))):'')))}
   /* Gắn kết */
   var G=gk.filter(function(g){return g.p.kind==='gk'}).sort(function(a,b){return b.pc-a.pc});if(G.length&&OK('gk'))out.push(card('c3gk','🤝 Gắn kết <small>(sau CK)</small>',G.map(line).join('')));
   /* Tập trung + Trưng bày */
