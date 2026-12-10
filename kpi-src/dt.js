@@ -1,0 +1,2 @@
+var fs=require('fs'),XLSX=require('xlsx');eval(fs.readFileSync('/home/claude/kpi/engine.js','utf8')+';global.KPI=KPI');
+process.argv.slice(2).forEach(function(f){var wb=XLSX.read(fs.readFileSync(f),{type:'buffer'});wb.SheetNames.forEach(function(s){var r=XLSX.utils.sheet_to_json(wb.Sheets[s],{header:1,raw:true,defval:null});console.log(f,s,r.length,KPI.detectType(r));for(var i=0;i<4;i++)console.log(' ',JSON.stringify(r[i]).slice(0,400))})});

@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto('file:///tmp/dbg.html');await p.waitForTimeout(2500);
+const o=await p.evaluate(()=>__dbg(`JSON.stringify({to:M.to,el:M.elapsed,wd:M.workdays.length,reps:M.reps.map(function(r){var o={pos:r.pos,s:r.short,n:r.name,ss:r.ss};for(var q in r.k)o[q]=[r.k[q].a,r.k[q].t];o.p12=r.p12;return o})})`));require('fs').writeFileSync('/tmp/m12.json',o);console.log('errs',errs);await b.close()})();

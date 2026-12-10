@@ -1,0 +1,11 @@
+var fs=require('fs'),XLSX=require('xlsx');eval(fs.readFileSync('/home/claude/kpi/engine.js','utf8')+';global.KPI=KPI');
+var st=JSON.parse(fs.readFileSync('/tmp/state_before_mcp0412.json','utf8'));
+var wb=XLSX.read(fs.readFileSync(process.argv[2]),{type:'buffer'}),R=null;wb.SheetNames.forEach(function(s){var r=XLSX.utils.sheet_to_json(wb.Sheets[s],{header:1,raw:true,defval:null});if(!R&&KPI.detectType(r)==='mcp')R=r});
+var N=KPI.parseMCP(R),O=st.mcp;console.log('cut',N.cut,'locked',N.outlets.length,'nw',N.nw.length,'old',O.outlets.length,(O.nw||[]).length);
+var mx='';R.forEach(function(x){});
+var om={},nm={};O.outlets.forEach(function(o){om[o[0]]=o});N.outlets.forEach(function(o){nm[o[0]]=o});
+var add=[],rem=[],mov=[],sch=[],chg=[];for(var c in nm){var o=om[c],n=nm[c];if(!o)add.push(n);else{if(o[1]!==n[1])mov.push([c,n[2],o[1].slice(-2),n[1].slice(-2)]);if(o[6]!==n[6]||o[5]!==n[5])sch.push([c,o[6]+' F'+o[5],n[6]+' F'+n[5]]);if(o[4]!==n[4])chg.push([c,o[4],n[4]])}}for(var c2 in om)if(!nm[c2])rem.push(om[c2]);
+console.log('add',add.length,add.slice(0,10).map(function(o){return[o[0],o[1].slice(-2),o[2],o[4],o[10]]}));console.log('rem',rem.length,rem.slice(0,10).map(function(o){return[o[0],o[1].slice(-2),o[2],o[4],o[10]]}));console.log('mov',mov.length,mov.slice(0,15));console.log('sch',sch.length,sch.slice(0,8));console.log('ch',chg);
+var cnt=function(M){var o={};M.outlets.forEach(function(x){var k=x[1].slice(-2);o[k]=o[k]||[0,0];o[k][x[4]==='ON'?1:0]++});return o};var a=cnt(O),b=cnt(N);var d={};for(var k in Object.assign({},a,b)){var x=a[k]||[0,0],y=b[k]||[0,0];if(x[0]!==y[0]||x[1]!==y[1])d[k]=[x,y]}console.log('pos diff',JSON.stringify(d));
+console.log('nw',N.nw.map(function(o){return[o[0],o[1].slice(-2),o[2],o[4],o[10]]}));
+var cds=N.outlets.concat(N.nw).map(function(o){return o[10]}).filter(Boolean).sort();console.log('maxCreated',cds[cds.length-1]);

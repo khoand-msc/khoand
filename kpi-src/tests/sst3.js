@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1500,height:1000}});const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto('file:///tmp/dbg.html');await p.waitForTimeout(2500);
+console.log('has M',await p.evaluate(()=>__dbg("!!ROOT.targetM")));
+await p.evaluate(()=>__dbg("ui.tab='sst';render()"));await p.waitForTimeout(400);
+console.log((await p.evaluate(()=>__dbg("document.getElementById('ss1').innerText"))).replace(/\n+/g,' | '));
+await p.click('[data-rpexp="sst|1"]');await p.waitForTimeout(300);
+console.log(await p.evaluate(()=>__dbg("[].map.call(document.querySelectorAll('#ss2 tr'),r=>r.innerText.replace(/\\s+/g,' ')).slice(0,8).join('\\n')")));
+await p.click('[data-sstall="1"]');await p.waitForTimeout(300);
+console.log(await p.evaluate(()=>__dbg("[].map.call(document.querySelectorAll('#ss3 tr'),r=>r.innerText.replace(/\\s+/g,' ')).slice(0,14).join('\\n')")));
+await p.screenshot({path:'/tmp/sst3.png',fullPage:false});
+console.log('errs',errs);await b.close()})();

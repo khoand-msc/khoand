@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1300,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});await p.goto('file:///tmp/dbg.html');await p.waitForTimeout(2500);
+const tabs=await p.evaluate(()=>[...document.querySelectorAll('[data-tab]')].map(x=>x.dataset.tab));console.log('nav',tabs.join(','));
+for(const t of ['db','tq','fun','day','th','hv','cb','gk','tb','plan','cmp','tocs','bb','cust','settings','cti']){await p.evaluate(t=>__dbg("ui.tab='"+t+"';render();"),t);await p.waitForTimeout(500);const L=await p.evaluate(()=>document.getElementById('view').innerText.length);console.log(t,L)}
+console.log('errs',errs);await b.close()})();

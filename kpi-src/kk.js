@@ -1,0 +1,1 @@
+(function(){return JSON.stringify({to:M.reps.map(function(r){var t=r.k.turnover;return[r.pos.slice(-2),r.name,Math.round(t.a/1e5)/10,Math.round((t.t||t.tgt||0)/1e5)/10,Object.keys(t).join(','),r.bonus||r.total||null]}),keys:Object.keys(M.reps[0]),kk:Object.keys(M.reps[0].k)})})()
