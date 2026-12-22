@@ -2227,9 +2227,9 @@ function c360Rebuy(x){if(!x.sct)return[];var a=[];for(var k in x.sct){var s=x.sc
 function tbNm(s,cmp){s=String(s||'');if(/tủ mát/i.test(s))return cmp?'Tủ mát':'Tủ mát NGK';if(/xốt.*mỹ vị/i.test(s))return'Xốt mỹ vị';if(/homey/i.test(s))return'Kệ Homey';if(/tea ?365/i.test(s))return'Tea 365';if(/trọng điểm/i.test(s))return'KH trọng điểm';return s.replace(/^Chương trình [A-Z]+_/,'').replace(/^Đại sứ (ngành hàng )?/i,'ĐS ').replace(/Thịt chế biến/,'Meat').replace(/Nước giải khát/,'NGK').replace(/Hóa mỹ phẩm/,'HPC')}
 function tagHTML(g){var c=PCOL[g.done?'ok':g.k];return'<span class="c3tag" style="color:'+c[0]+';background:'+c[1]+';border-color:'+c[0]+'33">'+esc(g.t)+'</span>'}
 function drawShot(list,c){
-  /* 1 ảnh khổ ngang 1920px (xuất 2x, anh Khoa 22/12): mỗi KH 1 dòng — trái thông tin KH, phải tag rút gọn */
-  var T=shotTitle(c,list),W=1920,pad=16,SC=2,F='"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
-  var cv0=document.createElement('canvas').getContext('2d'),TF='600 14.5px '+F,TH=25,TG=5,LX=pad+36,LW=330,TX=pad+LX+LW-pad+8,TW=W-pad-TX-6;
+  /* 1 ảnh khổ ngang 1400px (xuất 2x, anh Khoa 22/12): mỗi KH 1 dòng — trái thông tin KH, phải tag rút gọn */
+  var T=shotTitle(c,list),W=1400,pad=16,SC=2,F='"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+  var cv0=document.createElement('canvas').getContext('2d'),TF='600 14.5px '+F,TH=25,TG=5,LX=pad+36,LW=300,TX=pad+LX+LW-pad+8,TW=W-pad-TX-6;
   function mw(t,f){cv0.font=f;return cv0.measureText(t).width}
   function tagsLayout(tags){var lines=[],row=[],w=0;tags.forEach(function(g){var tw=mw(g.t,TF)+16;if(tw>TW){if(row.length){lines.push(row);row=[];w=0}var ws=g.t.split(' '),cur='';ws.forEach(function(wd){var tr=cur?cur+' '+wd:wd;if(mw(tr,TF)+16>TW&&cur){lines.push([{g:{t:cur,k:g.k,done:g.done},w:mw(cur,TF)+16}]);cur=wd}else cur=tr});if(cur)lines.push([{g:{t:cur,k:g.k,done:g.done},w:mw(cur,TF)+16}]);return}if(w+tw>TW&&row.length){lines.push(row);row=[];w=0}row.push({g:g,w:tw});w+=tw+5});if(row.length)lines.push(row);return lines}
   var rows=[],GD=c.days&&c.days.length>1,DNM={T2:'Thứ 2',T3:'Thứ 3',T4:'Thứ 4',T5:'Thứ 5',T6:'Thứ 6',T7:'Thứ 7'},lastG=-1;list.forEach(function(x){if(GD){var gi=schGrp(x,c);if(gi!==lastG){lastG=gi;var nG=list.filter(function(z){return schGrp(z,c)===gi}).length;rows.push({hdr:(DNM[c.days[gi]]||'Khác')+' · '+nG+' KH',h:36})}}var L=tagsLayout(c360Tags(x,true));rows.push({x:x,L:L,h:Math.max(74,12+L.length*(TH+TG)+6)})});var RN=0;
