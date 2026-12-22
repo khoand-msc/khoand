@@ -509,7 +509,7 @@ function pgCust(x){var L=pgOf(x.code);if(!L.length)return'';var row=function(g){
 function tr1v(v){return v>=1e6?dec(v/1e6,1)+'tr':int(v/1000)+'k'}
 function c360Rebuy(x){if(!x.sct)return[];var a=[];for(var k in x.sct){var s=x.sct[k];if((s[0]>0||s[1]+s[2]+s[3]>0)&&!((x.sa||{})[k]>0))a.push([k,s[0]||((s[1]+s[2]+s[3])/3)])}return a.sort(function(p,q){return q[1]-p[1]}).map(function(p){return NH_SHORT[p[0]]||p[0]})}
 function tbNm(s,cmp){s=String(s||'');if(/tủ mát/i.test(s))return cmp?'Tủ mát':'Tủ mát NGK';if(/xốt.*mỹ vị/i.test(s))return'Xốt mỹ vị';if(/homey/i.test(s))return'Kệ Homey';if(/tea ?365/i.test(s))return'Tea 365';if(/trọng điểm/i.test(s))return'KH trọng điểm';return s.replace(/^Chương trình [A-Z]+_/,'').replace(/^Đại sứ (ngành hàng )?/i,'ĐS ').replace(/Thịt chế biến/,'Meat').replace(/Nước giải khát/,'NGK').replace(/Hóa mỹ phẩm/,'HPC')}
-/* KH chưa mua trong tháng: chỉ hiện 1 tag đỏ "Chưa mua" (anh Khoa 22/12) */function c360TagsV(x,cmp){return(x.ms||0)>0?c360Tags(x,cmp):[{k:'nobuy',g:'nobuy',t:'⛔ Chưa mua'}]}
+/* KH chưa mua trong tháng: chỉ hiện 1 tag đỏ "Chưa mua" (anh Khoa 22/12) */function c360TagsV(x,cmp){return(x.ms||0)>0?c360Tags(x,cmp):[{k:'nobuy',g:'nobuy',t:'⛔ Chưa mua hàng cần tập trung mời chào'}]}
 function tagHTML(g){var c=PCOL[g.done?'ok':g.k];return'<span class="c3tag" style="color:'+c[0]+';background:'+c[1]+';border-color:'+(g.k==='nobuy'?c[1]+';font-weight:800;font-size:1.05em':c[0]+'33')+'">'+esc(g.t)+'</span>'}
 function drawShot(list,c){
   /* 1 ảnh duy nhất khổ 1280 (xuất 2x), cột KH 3 dòng để ảnh bớt dài (anh Khoa 22/12: chỉ muốn 1 ảnh, ngang ra chút) — code chia trang vẫn giữ, MAXH=1e9 = tắt */
