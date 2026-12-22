@@ -510,7 +510,7 @@ function c360Rebuy(x){if(!x.sct)return[];var a=[];for(var k in x.sct){var s=x.sc
 function tbNm(s,cmp){s=String(s||'');if(/tủ mát/i.test(s))return cmp?'Tủ mát':'Tủ mát NGK';if(/xốt.*mỹ vị/i.test(s))return'Xốt mỹ vị';if(/homey/i.test(s))return'Kệ Homey';if(/tea ?365/i.test(s))return'Tea 365';if(/trọng điểm/i.test(s))return'KH trọng điểm';return s.replace(/^Chương trình [A-Z]+_/,'').replace(/^Đại sứ (ngành hàng )?/i,'ĐS ').replace(/Thịt chế biến/,'Meat').replace(/Nước giải khát/,'NGK').replace(/Hóa mỹ phẩm/,'HPC')}
 function tagHTML(g){var c=PCOL[g.done?'ok':g.k];return'<span class="c3tag" style="color:'+c[0]+';background:'+c[1]+';border-color:'+c[0]+'33">'+esc(g.t)+'</span>'}
 function drawShot(list,c){
-  /* Khổ dọc 1080 (xuất 2x), cột KH 3 dòng; tự chia tối đa 3 ảnh cân chiều cao; nút gửi/tải cả bộ 1 lần (anh Khoa 22/12) */
+  /* Khổ dọc 1080 (xuất 2x), cột KH 3 dòng; tự chia ~12 KH/ảnh cân chiều cao; nút gửi/tải/chép cả bộ (anh Khoa 22/12) */
   var T=shotTitle(c,list),W=1080,pad=16,SC=2,F='"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
   var cv0=document.createElement('canvas').getContext('2d'),TF='600 14.5px '+F,TH=25,TG=5,LX=pad+36,LW=270,TX=pad+LX+LW-pad+8,TW=W-pad-TX-6;
   function mw(t,f){cv0.font=f;return cv0.measureText(t).width}
@@ -522,8 +522,8 @@ function drawShot(list,c){
   var SL0=pad+mw('Số KH theo chương trình:','700 13px '+F)+8,SLN=1,sxx=SL0;SUMC.forEach(function(q){var w=mw(q[1]+' '+q[2],'800 13.5px '+F)+16;if(sxx+w>W-pad){SLN++;sxx=SL0}q.w=w;q.l=SLN-1;sxx+=w+5});
   var headFull=(wide.length?150:128)+(SUMC.length?6+SLN*28:0)+30;
   rows.forEach(function(R){if(R.x)R.no=++RN});
-  /* chia tối đa 3 ảnh, cân theo chiều cao (≤12 KH: 1 ảnh, ≤24: 2 ảnh, còn lại 3 ảnh) */
-  var nKH=list.length,NPG=nKH<=12?1:nKH<=24?2:3,TOT=rows.reduce(function(t,r){return t+r.h},0),pages=[],cur=[],acc=0;rows.forEach(function(R,ri){var nxt=rows[ri+1];cur.push(R);acc+=R.h;if(pages.length<NPG-1&&acc>=TOT*(pages.length+1)/NPG&&nxt&&!(R.hdr)){pages.push(cur);cur=[]}});if(cur.length||!pages.length)pages.push(cur);
+  /* chia theo số KH: mỗi ảnh ~12 KH (số ảnh = làm tròn lên KH/12), cân chiều cao giữa các ảnh */
+  var nKH=list.length,NPG=Math.max(1,Math.ceil(nKH/12)),TOT=rows.reduce(function(t,r){return t+r.h},0),pages=[],cur=[],acc=0;rows.forEach(function(R,ri){var nxt=rows[ri+1];cur.push(R);acc+=R.h;if(pages.length<NPG-1&&acc>=TOT*(pages.length+1)/NPG&&nxt&&!(R.hdr)){pages.push(cur);cur=[]}});if(cur.length||!pages.length)pages.push(cur);
   if(GD)pages.forEach(function(pg,pi){if(pi&&pg.length&&pg[0].x){var prev=null;for(var j=pi-1;j>=0&&!prev;j--)for(var k=pages[j].length-1;k>=0;k--)if(pages[j][k].hdr){prev=pages[j][k];break}if(prev)pg.unshift({hdr:prev.hdr+' (tiếp)',h:prev.h})}});
   var NP=pages.length;
   function drawPage(rows,pi){
@@ -562,13 +562,13 @@ function openShot(list,c){
   var go=function(){var r=drawShot(list,c),base=('KH '+r.title.t+' '+r.title.who).replace(/[^\wÀ-ỹ\s-]/g,'').replace(/\s+/g,'_').slice(0,74),n=r.canvases.length;
     Promise.all(r.canvases.map(function(cv){return new Promise(function(res){cv.toBlob(res,'image/png')})})).then(function(bls){var pages=bls.map(function(bl,i){return{blob:bl,name:base+(n>1?'_'+(i+1)+'of'+n:'')+'.png',url:URL.createObjectURL(bl)}});SHOT={blob:pages[0].blob,name:pages[0].name,url:pages[0].url,pages:pages};showShot()})};
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go,go);else go()}
-function showShot(){var m=document.getElementById('shotmodal');if(!m){m=document.createElement('div');m.id='shotmodal';document.body.appendChild(m)}
+function showShot(){SHOTCP=0;var m=document.getElementById('shotmodal');if(!m){m=document.createElement('div');m.id='shotmodal';document.body.appendChild(m)}
   var PG=SHOT.pages&&SHOT.pages.length>1?SHOT.pages:null,files=(PG||[SHOT]).map(function(p){return new File([p.blob],p.name,{type:'image/png'})});
   var canShare=false;try{canShare=!!(navigator.canShare&&navigator.canShare({files:files}))}catch(e){}
   var canCopy=!!(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write);
   m.className='smodal';m.innerHTML='<div class="sm-box" role="dialog" aria-label="Ảnh danh sách khách"><div class="sm-h"><b>'+ico('image')+'Ảnh danh sách để gửi Zalo'+(PG?' · '+PG.length+' ảnh':'')+'</b><button class="fbtn" id="shotclose">'+ico('x')+'Đóng</button></div>'+
-    '<div class="sm-act">'+(canShare?'<button class="btn" id="shotshare">'+ico('share-2')+(PG?'Gửi cả '+PG.length+' ảnh 1 lần (Zalo)':'Chia sẻ (Zalo)')+'</button>':'')+(canCopy&&!PG?'<button class="btn ghost" id="shotcopy">'+ico('copy')+'Sao chép ảnh</button>':'')+'<button class="btn ghost" id="shotsave">'+ico('download')+(PG?'Tải cả '+PG.length+' ảnh':'Tải ảnh PNG')+'</button></div>'+
-    '<div class="hint" id="shotmsg">'+(PG?'Danh sách chia thành '+PG.length+' ảnh để chữ nét. ':'')+(canShare?(PG?'Bấm <b>Gửi cả '+PG.length+' ảnh 1 lần</b> → chọn Zalo → chọn nhóm/nhân viên: '+PG.length+' ảnh đi chung 1 lần.':'Bấm Chia sẻ rồi chọn Zalo và nhân viên cần gửi.'):(PG?'Trên máy tính trình duyệt chỉ cho sao chép 1 ảnh mỗi lần → bấm <b>Tải cả '+PG.length+' ảnh</b>, mở thư mục Tải về, chọn cả '+PG.length+' ảnh rồi kéo thả vào khung chat Zalo PC để gửi 1 lần. Hoặc sao chép từng ảnh bên dưới.':canCopy?'Bấm Sao chép ảnh rồi dán (Ctrl+V) vào khung chat Zalo.':'Tải ảnh về rồi gửi qua Zalo. Trên điện thoại có thể nhấn giữ ảnh để lưu.'))+'</div>'+
+    '<div class="sm-act">'+(canShare?'<button class="btn" id="shotshare">'+ico('share-2')+(PG?'Gửi cả '+PG.length+' ảnh 1 lần (Zalo)':'Chia sẻ (Zalo)')+'</button>':'')+(canCopy?'<button class="btn ghost" id="shotcopy">'+ico('copy')+(PG?'Sao chép cả '+PG.length+' ảnh':'Sao chép ảnh')+'</button>':'')+'<button class="btn ghost" id="shotsave">'+ico('download')+(PG?'Tải cả '+PG.length+' ảnh':'Tải ảnh PNG')+'</button></div>'+
+    '<div class="hint" id="shotmsg">'+(PG?'Danh sách chia thành '+PG.length+' ảnh để chữ nét. ':'')+(canShare?(PG?'Bấm <b>Gửi cả '+PG.length+' ảnh 1 lần</b> → chọn Zalo → chọn nhóm/nhân viên: '+PG.length+' ảnh đi chung 1 lần.':'Bấm Chia sẻ rồi chọn Zalo và nhân viên cần gửi.'):(PG?'Máy tính: bấm <b>Sao chép cả '+PG.length+' ảnh</b> rồi dán vào Zalo (nếu trình duyệt chỉ cho chép 1 ảnh/lần, nút sẽ tự chuyển sang chép lần lượt: bấm → dán → bấm → dán). Cách nhanh nhất: <b>Tải cả '+PG.length+' ảnh</b>, chọn hết trong thư mục Tải về rồi kéo thả vào Zalo PC để gửi 1 lần.':canCopy?'Bấm Sao chép ảnh rồi dán (Ctrl+V) vào khung chat Zalo.':'Tải ảnh về rồi gửi qua Zalo. Trên điện thoại có thể nhấn giữ ảnh để lưu.'))+'</div>'+
     '<div class="sm-img'+(PG?' multi':'')+'">'+(PG?PG.map(function(p,i){return'<figure><img src="'+p.url+'" alt="Ảnh '+(i+1)+'"><figcaption>Ảnh '+(i+1)+'/'+PG.length+(canCopy?' <button class="btn ghost sm" data-shotcp="'+i+'">'+ico('copy')+'Sao chép</button>':'')+' <button class="btn ghost sm" data-shotsv="'+i+'">'+ico('download')+'Tải</button></figcaption></figure>'}).join(''):'<img src="'+SHOT.url+'" alt="Ảnh danh sách khách">')+'</div></div>';
   m.hidden=false;drawIcons()}
 function shotMsg(t,cls){var e=document.getElementById('shotmsg');if(e){e.textContent=t;e.className='hint '+(cls||'')}}
@@ -576,11 +576,16 @@ function shotSave(list){var viaClaude=window.claude&&claude.use;
   (viaClaude?claude.use('downloads'):Promise.resolve(null)).then(function(dl){
     if(dl)return list.reduce(function(pr,p){return pr.then(function(){return dl.save({filename:p.name,data:p.blob})})},Promise.resolve()).then(function(){shotMsg(list.length>1?'Đã lưu '+list.length+' ảnh.':'Đã lưu ảnh.','h-good')},function(e){shotMsg(e&&e.code==='declined'?'Anh đã huỷ lưu ảnh.':'Không lưu được ảnh ở đây. Trên điện thoại anh nhấn giữ ảnh để lưu.','h-bad')});
     list.forEach(function(p,i){setTimeout(function(){var a=document.createElement('a');a.href=p.url;a.download=p.name;document.body.appendChild(a);a.click();a.remove()},i*350)});shotMsg(list.length>1?'Đã tải '+list.length+' ảnh về máy.':'Đã tải ảnh về máy.','h-good')})}
+/* Sao chép nhiều ảnh: thử ghi nhiều ảnh 1 lần (Safari được); trình duyệt không cho (Chrome/Edge) thì chuyển sang chép lần lượt: mỗi lần bấm chép ảnh kế tiếp */
+var SHOTCP=0;function shotCopyAll(PG){var b=document.getElementById('shotcopy');
+  if(!SHOTCP){navigator.clipboard.write(PG.map(function(p){return new ClipboardItem({'image/png':p.blob})})).then(function(){shotMsg('Đã sao chép cả '+PG.length+' ảnh. Mở Zalo và dán (Ctrl+V) vào khung chat.','h-good')},function(){SHOTCP=1;shotCopyStep(PG,b)});return}
+  shotCopyStep(PG,b)}
+function shotCopyStep(PG,b){var i=SHOTCP-1;navigator.clipboard.write([new ClipboardItem({'image/png':PG[i].blob})]).then(function(){var nx=i+1<PG.length;shotMsg('Đã chép ảnh '+(i+1)+'/'+PG.length+' → dán (Ctrl+V) vào Zalo'+(nx?', rồi bấm nút để chép ảnh '+(i+2)+'.':'. Xong cả bộ.'),'h-good');SHOTCP=nx?i+2:1;if(b)b.lastChild.textContent=nx?'Chép tiếp ảnh '+(i+2)+'/'+PG.length:'Chép lại từ ảnh 1/'+PG.length},function(){shotMsg('Trình duyệt chặn sao chép ảnh. Anh bấm Tải cả '+PG.length+' ảnh.','h-bad')})}
 function shotCopy(p){navigator.clipboard.write([new ClipboardItem({'image/png':p.blob})]).then(function(){shotMsg('Đã sao chép ảnh. Mở Zalo và dán (Ctrl+V) vào khung chat.','h-good')},function(){shotMsg('Trình duyệt chặn sao chép ảnh. Anh bấm Tải ảnh.','h-bad')})}
 function shotAction(id){if(!SHOT)return;var PG=SHOT.pages&&SHOT.pages.length?SHOT.pages:[SHOT];
   if(id==='shotclose'){var m=document.getElementById('shotmodal');if(m)m.hidden=true;return}
   if(id==='shotshare'){navigator.share({files:PG.map(function(p){return new File([p.blob],p.name,{type:'image/png'})}),title:SHOT.name}).catch(function(){});return}
-  if(id==='shotcopy'){shotCopy(PG[0]);return}
+  if(id==='shotcopy'){if(PG.length<2){shotCopy(PG[0]);return}shotCopyAll(PG);return}
   if(id==='shotsave')shotSave(PG)}
 document.addEventListener('click',function(e){var t=e.target.closest('[data-shotcp],[data-shotsv]');if(!t||!SHOT||!SHOT.pages)return;var p=SHOT.pages[+(t.dataset.shotcp||t.dataset.shotsv)];if(!p)return;if(t.dataset.shotcp!=null)shotCopy(p);else shotSave([p])});
 
