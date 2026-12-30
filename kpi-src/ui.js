@@ -999,8 +999,8 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-ovre
 document.addEventListener('change',function(e){var t=e.target;if(t.classList&&t.classList.contains('tqsel')){ui.tqF=t.value||'all';render()}});
 /* chụp ảnh nguyên bảng (kể cả phần phải kéo ngang) để gửi Zalo */
 function loadH2C(){return new Promise(function(res,rej){if(window.html2canvas)return res();var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';s.onload=res;s.onerror=function(){rej(new Error('Không tải được công cụ chụp ảnh'))};document.head.appendChild(s)})}
-function rpSnap(id,title,btn){var sec=document.getElementById(id),tb=sec&&sec.querySelector('.rp-tw table');if(!tb)return;var old=btn.textContent;btn.disabled=true;btn.textContent='Đang chụp…';
-  loadH2C().then(function(){var box=document.createElement('div');box.className='rp-snapbox';
+function rpSnap(id,title,btn,xcls){var sec=document.getElementById(id),tb=sec&&sec.querySelector('.rp-tw table');if(!tb)return;var old=btn.textContent;btn.disabled=true;btn.textContent='Đang chụp…';
+  loadH2C().then(function(){var box=document.createElement('div');box.className='rp-snapbox'+(xcls?' '+xcls:'');
     box.innerHTML='<div class="rp-snaph"><b>'+esc(title)+'</b><span>NPP Phước Tài · Tháng '+M.month+'/'+M.year+' · số liệu đến '+dmy(M.to)+' · tiến độ thời gian '+dec(TIME*100,1)+'%</span></div>';
     var c=tb.cloneNode(true);box.appendChild(c);var note=sec.querySelector('.rp-note');if(note){var n=note.cloneNode(true);box.appendChild(n)}document.body.appendChild(box);
     return window.html2canvas(box,{scale:2,backgroundColor:'#ffffff',logging:false}).then(function(cv){box.remove();return new Promise(function(r){cv.toBlob(function(bl){r(bl)},'image/png')})})})
@@ -1026,7 +1026,10 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-rpfo
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ui.rpFocus&&!ui.present){ui.rpFocus=null;render()}});
 window.addEventListener('resize',function(){if(ui.rpFocus)rpFocusFit()});
 
-document.addEventListener('click',function(e){var t=e.target.closest('[data-snapd]');if(!t)return;var bx=document.getElementById(t.dataset.snapd),tb=bx&&bx.querySelector('table');if(!tb)return;var w=document.createElement('section');w.id='snapdtmp';w.innerHTML='<div class="rp-tw"></div>';w.firstChild.appendChild(tb.cloneNode(true));w.style.cssText='position:fixed;left:-100000px';document.body.appendChild(w);rpSnap('snapdtmp',t.dataset.snapt,t);setTimeout(function(){w.remove()},15000)});
+document.addEventListener('click',function(e){var t=e.target.closest('[data-snapd]');if(!t)return;var bx=document.getElementById(t.dataset.snapd),tb=bx&&bx.querySelector('table');if(!tb)return;var w=document.createElement('section');w.id='snapdtmp';w.innerHTML='<div class="rp-tw"></div>';var c2=tb.cloneNode(true);w.firstChild.appendChild(c2);
+  /* Trưng bày: ảnh gọn đọc trên điện thoại – gộp các CT tích lũy chưa mua thành 1 dòng (anh Khoa 30/12) */
+  if(t.dataset.snapd==='tbd')Array.prototype.forEach.call(c2.querySelectorAll('td.pglc'),function(td){var z=Array.prototype.filter.call(td.querySelectorAll('.pgln'),function(e){var v=e.querySelector('.v');return v&&/^0\s*\//.test(v.textContent.trim())});if(!z.length)return;var nm=z.map(function(e){return e.querySelector('.n').textContent});z.forEach(function(e){e.remove()});var d=document.createElement('div');d.className='pgz';d.innerHTML='<b>Chưa mua:</b> '+esc(nm.join(' · '));td.appendChild(d)});
+  w.style.cssText='position:fixed;left:-100000px';document.body.appendChild(w);rpSnap('snapdtmp',t.dataset.snapt,t,t.dataset.snapd==='tbd'?'tbsnap':'');setTimeout(function(){w.remove()},15000)});
 
 function tgDS(t){return'<span class="tg-ds">👑 '+t+'</span>'}
 function tgVIP(t){return'<span class="tg-vip">⭐ '+t+'</span>'}
