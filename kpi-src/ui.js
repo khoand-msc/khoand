@@ -1397,23 +1397,6 @@ function vTH03(){var B=P.bonus,hasS=!!(STATE.sales&&STATE.sales.to),m0=function(
   var np=M.reps.length&&M.reps[0].ovr?M.reps[0].ovr.npp:0;
   h+=rpSec('t33',7,'#16a34a','Thưởng vượt chỉ tiêu – NPP hỗ trợ (mục 7 CV 03)','<div class="rp-g3">'+tc('#16a34a','Điều kiện NPP','Tổng DS NPP ≥ 100% CT E',hasS?dec(np*100,1)+'%':'—',hasS?(np>=1?'<b class="t-good">Đạt</b>':'<b class="t-bad">Chưa đạt</b> – chưa xét thưởng vượt'):'chờ doanh số')+tc('#1e6fe6','Cách tính','ĐDKD đạt > 103% CT E','2% × (DS − CT)','Tối đa 2.000.000đ/ĐDKD/tháng')+tc('#7c3aed','Tổng thưởng vượt','NPP chi',hasS?vnd0(A.ov):'—',hasS?M.reps.filter(function(r){return(r.ovr||{}).b}).length+' ĐDKD':'')+'</div>'+
     '<div class="rp-tw"><table class="rp-t"><tr><th>Team / ĐDKD</th><th class="gs">CT E<small>gốc đầu tháng</small></th><th>DS</th><th>% E</th><th>ĐK ĐDKD</th><th class="gs">Thưởng vượt</th></tr>'+rpRows(ocl,{key:'th03o'})+'</table></div><div class="rp-note">Công ty chi trả thưởng KPI doanh số khi ĐDKD đạt ≤ 103%. Phần vượt do NPP hỗ trợ khi đồng thời NPP ≥ 100% và ĐDKD > 103%; chỉ tiêu áp dụng là <b>chỉ tiêu E phiên bản gốc đầu tháng</b> (không tính chỉ tiêu điều chỉnh).</div>');
-  var row=function(a){return'<tr class="rp-r"><td style="text-align:left">'+a[0]+'</td><td>'+a[1]+'</td><td>'+a[2]+'</td><td>'+a[3]+'</td><td style="text-align:left">'+a[4]+'</td></tr>'};
-  h+=rpSec('t34',8,'#f97316','Cơ cấu 8 KPI lương kinh doanh','<div class="rp-tw"><table class="rp-t"><tr><th style="text-align:left">KPI</th><th>Tỷ trọng</th><th>Mức 100%</th><th>Mức 90%</th><th style="text-align:left">Cách đo · chỉ tiêu</th></tr>'+[
-    ['(1) Turnover','50%','E 7,1tr · HE 9,1tr · O 9,7tr','—','Tổng doanh số trừ Tea theo mức E/HE/O – đạt mức nào thưởng mức đó'],
-    ['(2) PC_BT','7,04%',m0(B.pcbt),'—','Đơn có ≥1 line đạt MOQ (trừ Tea), KH L1 OFF · tối đa 1 PC/ngày/cửa hàng · CT = 65% số Call OFF'],
-    ['(3) PC_ON','7,04%',m0(B.pcon),'—','Như PC_BT, KH L1 ON · CT = 50% số Call ON'],
-    ['(4) LPPC','10,56%',m0(B.lppc2),'—','Line/PC (trừ Meat, Bia, Tea), OFF & ON · <b>1 mức 4,7</b> (Nam Trung Bộ & Tây Nguyên)'],
-    ['(5) LPPC_Meat','2,82%',m0(B.meat),'—','Line/PC ngành Thịt chế biến · 3,8'],
-    ['(6) ASO_ALL','7,04%',m0(B.aso),'—','Điểm lẻ OFF & ON mua tổng SP Masan (trừ Tea) đạt MOQ · 80% KH MCP'],
-    ['(7) ASO_Focus · Trận Xanh','8,45%',m0(B.f1),m0(B.f1_90),'NM Nam Ngư 500ml / 750ml / 900ml đạt MOQ · CT = CT miền × (ASO BQ T8–T10 của ĐDKD ÷ của miền), tối thiểu 20 ASO'+(M.reps.some(function(r){return r.k.f1.t})?'':' · <b class="t-bad">chưa có CT từng ĐDKD – chờ anh gửi</b>')],
-    ['(8) ASO_Focus_2 · Trận Vàng','7,04%',m0(B.f2),m0(B.f2_90),'Nước khoáng Vivant chứa khoáng 490ml đạt MOQ · 35 ASO/ĐDKD']].map(row).join('')+
-    '<tr class="tot"><td style="text-align:left">Tổng lương kinh doanh (đạt 100%)</td><td>100%</td><td>E 14,2tr · HE 16,2tr · O 16,8tr</td><td></td><td></td></tr></table></div>'+
-    '<div class="rp-note">So với CV 37 (T12): Turnover từ 5,6tr (100%) / 3,92tr (95%) → 3 mức E/HE/O 7,1 / 9,1 / 9,7tr · PC_BT 2,2tr → 1tr · PC_ON 1,5tr → 1tr · LPPC 2 mức 4,5/4,7 (1,8/2tr) → 1 mức 4,7 (1,5tr) · ASO_ALL 1,04tr → 1tr · Trận Xanh Cà phê 1tr → Nam Ngư 1,2tr · Trận Vàng Tea 365 0,8tr → Vivant 1tr · LPPC_Meat giữ 400k.</div>');
-  var L2=function(a){return'<tr class="rp-r"><td style="text-align:left">'+a[0]+'</td><td>'+a[1]+'</td><td>'+a[2]+'</td></tr>'};
-  h+=rpSec('t35',9,'#0f766e','Lương cơ bản, phụ cấp & tổng thu nhập (TP lớn – Đà Nẵng)','<div class="rp-tw"><table class="rp-t"><tr><th style="text-align:left">Khoản</th><th>≥ 6 tháng</th><th>&lt; 6 tháng</th></tr>'+[
-    ['Lương cơ bản (đã gồm BHXH, BHYT… · 26 ngày công)','5.000.000','4.800.000'],['Tiền ăn giữa ca (theo ngày công thực tế)','1.300.000','1.300.000'],['Tiền điện thoại (Sim Wintel)','160.000','160.000'],['<b>A. Lương cơ bản + phụ cấp</b>','<b>6.460.000</b>','<b>6.260.000</b>'],
-    ['<b>Tổng thu nhập khi đạt 100% KPI – mức E</b>','20.660.000','20.460.000'],['<b>Tổng thu nhập khi đạt 100% KPI – mức HE</b>','22.660.000','22.460.000'],['<b>Tổng thu nhập khi đạt 100% KPI – mức O</b>','23.260.000','23.060.000']].map(L2).join('')+'</table></div>'+
-    '<div class="rp-note"><b>Thâm niên:</b> 1–&lt;3 năm 500k · 3–&lt;5 năm 1tr · ≥5 năm 1,5tr/tháng (nghỉ giữa tháng không tính). <b>Ngày công hợp lệ:</b> ≥50% KH trong ngày đạt 3Đ (đúng lịch MCP L1 OFF, quét QR tại cửa hàng, đủ thời gian: KH hội viên ≥15 phút, KH khác ≥5 phút); Chủ nhật & lễ không tính ngày công chuẩn (T1/2027: nghỉ 01/01 → '+M.total+' ngày công). <b>Đơn hàng:</b> xuất hóa đơn trước 22h ngày 02 tháng sau, tính theo ngày phát sinh đơn; mẫu số (Call, Outlet) chốt ngày 25 tháng trước.</div>');
   return h+'</div>'}
 function vTH(){
   if(M.month===11&&M.year===2026)return vTH11();
