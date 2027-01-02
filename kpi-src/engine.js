@@ -460,7 +460,7 @@ var KPI = (function () {
   function bonusOf(k, pct, val, P, o) {
     P = P || POLICY; var B = P.bonus;
     switch (k) {
-      case 'turnover': if (P.cv === 103) { o = o || {}; return o.tO && o.a >= o.tO ? B.turnoverO : o.tHE && o.a >= o.tHE ? B.turnoverHE : pct >= 1 ? B.turnover : 0; } return pct >= 1 ? B.turnover : pct >= 0.95 ? B.turnover95 : 0;
+      case 'turnover': if (P.cv === 103) { o = o || {}; return o.tO && o.a >= o.tO ? B.turnoverO : o.tHE && o.a >= o.tHE ? B.turnoverHE : (o.tE != null ? o.tE && o.a >= o.tE : pct >= 1) ? B.turnover : 0; } return pct >= 1 ? B.turnover : pct >= 0.95 ? B.turnover95 : 0;
       case 'pcbt': return pct >= 1 ? B.pcbt : 0;
       case 'lppc': return val >= P.lppc2 ? B.lppc2 : val >= P.lppc1 ? B.lppc1 : 0;
       case 'aso': return pct >= 1 ? B.aso : 0;
@@ -525,14 +525,14 @@ var KPI = (function () {
       if (isVacant) { ['nmcc', 'xot', 'm1', 'm2', 'm3'].forEach(function (g) { bonusProg[g].b = 0; }); bonusProg.kkm.b = 0; bonusProg.inelig = 'Vị trí trống / NV nghỉ việc trong kỳ chương trình: không xét thưởng'; }
       bonusProg.total = kkB + bonusProg.nmcc.b + bonusProg.xot.b + bonusProg.m1.b + bonusProg.m2.b + bonusProg.m3.b;
       var total = 0;
-      if (PL.cv === 103) { var tHp = ((state.targetHE || {}).pos || {})[p] || {}, tOp = ((state.targetO || {}).pos || {})[p] || {}; k.turnover.tHE = (tHp.target || 0) - teaT(tHp); k.turnover.tO = (tOp.target || 0) - teaT(tOp); k.turnover.lv = 0; }
+      if (PL.cv === 103) { var tHp = ((state.targetHE || {}).pos || {})[p] || {}, tOp = ((state.targetO || {}).pos || {})[p] || {}, tEp = ((state.targetE || state.target || {}).pos || {})[p] || {}; k.turnover.tHE = (tHp.target || 0) - teaT(tHp); k.turnover.tO = (tOp.target || 0) - teaT(tOp); k.turnover.tE = (tEp.target || 0) - teaT(tEp); k.turnover.lv = 0; }
       for (var kk in k) { var o = k[kk]; o.p = o.t ? o.a / o.t : 0; o.b = bonusOf(kk, o.p, o.a, PL, o); total += o.b; }
-      if (PL.cv === 103) { var T0 = k.turnover; T0.lv = T0.tO && T0.a >= T0.tO ? 3 : T0.tHE && T0.a >= T0.tHE ? 2 : T0.p >= 1 ? 1 : 0; }
+      if (PL.cv === 103) { var T0 = k.turnover; T0.lv = T0.tO && T0.a >= T0.tO ? 3 : T0.tHE && T0.a >= T0.tHE ? 2 : T0.tE && T0.a >= T0.tE ? 1 : 0; }
       return { ob: S.ob || null, os: S.os || null, prog: bonusProg, sm: mp.sm || '', hAso: S.ha || {}, hier: hier, cat: cat, grp: S.grp || {}, act: S.act || [], pcAll: S.pcAll || 0, ord: S.ord || {}, pos: p, short: p.replace(/^.*\./, ''), name: name, prev: prev, ss: ss, k: k, bonus: total,
         outlets: { off: B.off, on: B.on, callsOff: B.callsOff, callsOn: B.callsOn }, daily: S.daily, offMcpSales: S.offMcpSales,
         nwo: S.nw || {}, covered: { aso: S.aso, f1: S.f1, f2: S.f2, rd: S.rd || [], tea: S.tea || S.f1 || [] }, kx: S.kx || null, pl: S.pl || null, kd: S.kd || {}, stt: S.stt || null, hv: S.hv || {}, cb: S.cb || {}, gk: S.gk || {}, bnr: S.bn || {}, cbd: S.cbd || {}, fd: S.fd || {}, mdd: S.mdd || {}, cbo2: S.cbo2 || {}, cbc: S.cbc || {}, cb3: S.cb3 || null, pcd: S.pcd || {}, f1d: S.f1d || {}, f2d: S.f2d || {}, dmi: S.dmi || {}, od: S.od || {}, cap: S.cap || {}, ol: S.ol || [], tet: S.tet, tetk: S.tetk || {} || {} };
     });
-    if (RUm.cv === 103) { var qA = 0, qT = 0; reps.forEach(function (r) { qA += r.k.turnover.a; qT += r.k.turnover.t; }); var qN = qT ? qA / qT : 0, Q0 = (state.target0 && state.target0.pos) || tg.pos;
+    if (RUm.cv === 103) { var qA = 0, qT = 0; reps.forEach(function (r) { qA += r.k.turnover.a; qT += r.k.turnover.tE != null ? r.k.turnover.tE : r.k.turnover.t; }); var qN = qT ? qA / qT : 0, Q0 = (state.target0 && state.target0.pos) || tg.pos;
       reps.forEach(function (r) { var t0p = Q0[r.pos] || {}, t0 = (t0p.target || 0) - teaT(t0p), a = r.k.turnover.a, p0 = t0 ? a / t0 : 0, vac = /vacant/i.test(r.name), ov = !vac && qN >= PL.ovr.npp && p0 > PL.ovr.min ? Math.min(PL.ovr.cap, Math.round(PL.ovr.rate * (a - t0))) : 0; r.ovr = { npp: qN, t0: t0, a: a, p0: p0, b: ov }; }); }
     else if (RUm.cv >= 37) { var tA = 0, tT = 0; reps.forEach(function (r) { tA += r.k.turnover.a; tT += r.k.turnover.t; }); var nppP = tT ? tA / tT : 0, T0 = (state.target0 && state.target0.pos) || tg.pos, TN = tg.pos || T0; /* HMP + Meat: chỉ tiêu mới nhất (anh Khoa 15/12); vượt CT tổng + Gia vị: CT 01/12 */
       var hA = 0, hT = 0; reps.forEach(function (r) { hA += ((sl.pos[r.pos] || {}).b12 || {}).hs || 0; hT += hpcT(TN[r.pos] || {}); }); var nppH = hT ? hA / hT : 0;
