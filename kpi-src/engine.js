@@ -6,7 +6,7 @@ var KPI = (function () {
   /* Công văn 26 (từ T11/2026): LPPC đơn ≥1 mã; Trận Xanh = 1 đơn MOQ có đồng thời 2 nhóm SP Tết: Nước giặt xả Chanté + Trà Bupnon TEA365 (20 ASO); Trận Vàng = Hạt nêm Chinsu ngọt thanh xương hầm cô đặc (15 ASO) */
   var TET = { 'Nam Ngư': ['03NM00980', '03NM00981', '03NM00984', '03NM00798', '03NM00797', '03NM00982', '03NM00983'], 'Chinsu': ['03OT00548', '03OT00547', '03OT00559', '03OT00558', '03OT00382', '03OT00381', '03OT00215', '03OT00214', '03OT00217', '03OT00216', '03NM00986', '03NM00987', '03NM00988'], 'Kokomi': ['02KK00313', '02KK00361', '02KK00360'], 'Omachi': ['02OM00338', '02OM00772', '02OM00770', '02OM00771', '02OM00951'], 'Chanté': ['04HP00636', '04HP00637', '04HP00638'], 'Vinacafé': ['08CF00980', '08CF00979'], 'TEA365': ['08TR00055', '08TR00056', '08TR00057'], 'Wake up 247': ['08TL00111'] };
   var TETC = {}; for (var tb in TET) TET[tb].forEach(function (c) { TETC[c] = tb; });
-  var ONS_C = { m: null, s: null }; function onSetOf(mcp) { if (ONS_C.m === mcp) return ONS_C.s; var s = {}; (mcp.outlets || []).concat(mcp.nw || []).forEach(function (o) { if (o[4] === 'ON') s[o[0]] = 1; }); ONS_C = { m: mcp, s: s }; return s; } function rulesFor(ym) { if (ym >= '2026-12') return { cv: 37, lppcMin: 1, focus1: 0, focus1Rate: 0.24, f1Off: true, focus2: 35, f1: 'coffee', noTea: true, f1n: 'Trận Xanh · Cà phê các loại (MOQ) · 24% MCP L1 OFF', f2n: 'Trận Vàng · Tea 365 lài vị chanh 450ml/500ml (MOQ) · 35 ASO' }; return ym >= '2026-11' ? { cv: 26, lppcMin: 1, focus1: 20, focus2: 15, f1: 'tet2', f1n: 'Trận Xanh · KH 3 nhóm ưu tiên mua đủ Chanté NGX Tết + Tea 365 Tết (MOQ, có thể khác đơn)', f2n: 'Trận Vàng · Hạt nêm ngọt thanh xương hầm, mỗi loại ≥6 lẻ/đơn' } : { cv: 21, lppcMin: 4, focus1: 72, focus2: 26, f1: 'obj', f1n: 'Trận Xanh · Trà Búp Non Tea 365', f2n: 'Trận Vàng · Homey Jeju túi 2.9kg' }; }
+  var ONS_C = { m: null, s: null }; function onSetOf(mcp) { if (ONS_C.m === mcp) return ONS_C.s; var s = {}; (mcp.outlets || []).concat(mcp.nw || []).forEach(function (o) { if (o[4] === 'ON') s[o[0]] = 1; }); ONS_C = { m: mcp, s: s }; return s; } function rulesFor(ym) { if (ym >= '2027-01') return { cv: 103, cvName: 'CV 03-010127', lppcMin: 1, focus1: 0, focus1Min: 20, focus2: 35, f1: 'nn', noTea: true, f1n: 'Trận Xanh · Nước mắm Nam Ngư 500ml/750ml/900ml (MOQ) · CT theo miền, tối thiểu 20 ASO', f2n: 'Trận Vàng · Nước khoáng Vivant chứa khoáng 490ml (MOQ) · 35 ASO' }; if (ym >= '2026-12') return { cv: 37, lppcMin: 1, focus1: 0, focus1Rate: 0.24, f1Off: true, focus2: 35, f1: 'coffee', noTea: true, f1n: 'Trận Xanh · Cà phê các loại (MOQ) · 24% MCP L1 OFF', f2n: 'Trận Vàng · Tea 365 lài vị chanh 450ml/500ml (MOQ) · 35 ASO' }; return ym >= '2026-11' ? { cv: 26, lppcMin: 1, focus1: 20, focus2: 15, f1: 'tet2', f1n: 'Trận Xanh · KH 3 nhóm ưu tiên mua đủ Chanté NGX Tết + Tea 365 Tết (MOQ, có thể khác đơn)', f2n: 'Trận Vàng · Hạt nêm ngọt thanh xương hầm, mỗi loại ≥6 lẻ/đơn' } : { cv: 21, lppcMin: 4, focus1: 72, focus2: 26, f1: 'obj', f1n: 'Trận Xanh · Trà Búp Non Tea 365', f2n: 'Trận Vàng · Homey Jeju túi 2.9kg' }; }
   var HVG = ['Chanté', 'Chinsu', 'Kokomi', 'Nam Ngư'];
   function hvgFor(y, m) { var ym = m == null ? String(y).slice(0, 7) : y + '-' + ('0' + m).slice(-2); return ym >= '2026-12' ? ['Bupnon TEA365', 'Omachi', 'Vinacafe', 'Wake up 247'] : HVG; }
   /* CV 37 (T12/2026): Turnover, PC, LPPC, ASO_ALL trừ NGÀNH HÀNG Tea (Sub Div 'Tea' – ngành mới; Trà Búp Non Tea 365 thuộc Refreshment Drinks, vẫn tính) */
@@ -23,6 +23,17 @@ var KPI = (function () {
     holidays: []
   };
 
+  /* CV 03-010127 (từ T01/2027): 3 mức chỉ tiêu doanh số E/HE/O; LPPC 1 mức 4.7; Trận Xanh 1,2tr/960k; Trận Vàng 1tr/800k */
+  var POLICY03 = {
+    region: 'Nam Trung Bộ & Tây Nguyên', cv: 103,
+    lppc1: 4.7, lppc2: 4.7, meat: 3.8, focus1: 0, focus2: 35,
+    pcBtRate: 0.65, pcOnRate: 0.5, asoRate: 0.8,
+    bonus: { turnover: 7100000, turnoverHE: 9100000, turnoverO: 9700000, turnover95: 0, pcbt: 1000000, lppc2: 1500000, lppc1: 1500000, aso: 1000000,
+      f1: 1200000, f1_90: 960000, f2: 1000000, f2_90: 800000, pcon: 1000000, meat: 400000 },
+    base: { prov: { ge6: 5660000, lt6: 5460000 }, city: { ge6: 6460000, lt6: 6260000 } }, ovr: { rate: 0.02, cap: 2000000, min: 1.03, npp: 1 },
+    holidays: ['2027-01-01']
+  };
+  function policyFor(ym) { return ym >= '2027-01' ? POLICY03 : POLICY; }
   /* Chương trình thưởng ĐDKD tháng 10.2026 — CV 453 (Kokomi), 448 (Gia vị), 451 (Meat) */
   var BONUS = {
     kkm: { objs: ['Mì Kokomi Đại 90', 'Mì trộn Kokomi Đại 90'], from: '2026-10-15', to: '2026-10-31', l1: 300000, l2: 500000, l2pct: 1.08 },
@@ -392,7 +403,8 @@ var KPI = (function () {
       if (sub === 'Refreshment Drinks') o.rd = true;
       if (RU.noTea && isTea(obj, sub)) continue;
       o.items[item] = sub; if (obj === FOCUS1_OBJ) o.tea = true;
-      if (RU.f1 === 'coffee') { if (sub === 'Coffee') o.f1 = true; if (obj === FOCUS1_OBJ && /lài vị chanh/i.test(norm(x[I['ITEM_DESC']]))) o.f2 = true; }
+      if (RU.f1 === 'nn') { var dsc = norm(x[I['ITEM_DESC']]); if (obj === 'Nước mắm Nam Ngư' && /(500|750|900)\s*ml/i.test(dsc)) o.f1 = true; if (obj === 'Nước khoáng Vivant' && /490\s*ml/i.test(dsc)) o.f2 = true; }
+      else if (RU.f1 === 'coffee') { if (sub === 'Coffee') o.f1 = true; if (obj === FOCUS1_OBJ && /lài vị chanh/i.test(norm(x[I['ITEM_DESC']]))) o.f2 = true; }
       else if (RU.f1 === 'obj') { if (obj === FOCUS1_OBJ) o.f1 = true; if (FOCUS2_CODES.indexOf(item) >= 0) o.f2 = true; }
       else { if (TETC[item]) { var tk = p + '|' + oc; /* CV26: Chanté Tết + Tea 365 Tết trong tháng, có thể khác đơn, dòng hàng đạt MOQ */ (tetB[tk] || (tetB[tk] = {}))[TETC[item]] = 1; } if (/xương hầm cô đặc/i.test(norm(x[I['ITEM_DESC']])) && (!pcsCol || num(x[I[pcsCol]]) >= 6)) o.f2 = true; }
     }
@@ -445,17 +457,17 @@ var KPI = (function () {
 
   function teaT(tp) { var t = 0, h = tp.h || {}; for (var k in h) { var q = k.split('\u0001'); if (isTea(q[2], q[0])) t += h[k]; } return t; }
   function hpcT(tp) { var t = 0, h = tp.h || {}; for (var k in h) { var q = k.split('\u0001'); if (q[0] === 'Home Care' && B12.hpcBrands.test(q[1])) t += h[k]; } return t; }
-  function bonusOf(k, pct, val) {
-    var B = POLICY.bonus;
+  function bonusOf(k, pct, val, P, o) {
+    P = P || POLICY; var B = P.bonus;
     switch (k) {
-      case 'turnover': return pct >= 1 ? B.turnover : pct >= 0.95 ? B.turnover95 : 0;
+      case 'turnover': if (P.cv === 103) { o = o || {}; return o.tO && o.a >= o.tO ? B.turnoverO : o.tHE && o.a >= o.tHE ? B.turnoverHE : pct >= 1 ? B.turnover : 0; } return pct >= 1 ? B.turnover : pct >= 0.95 ? B.turnover95 : 0;
       case 'pcbt': return pct >= 1 ? B.pcbt : 0;
-      case 'lppc': return val >= POLICY.lppc2 ? B.lppc2 : val >= POLICY.lppc1 ? B.lppc1 : 0;
+      case 'lppc': return val >= P.lppc2 ? B.lppc2 : val >= P.lppc1 ? B.lppc1 : 0;
       case 'aso': return pct >= 1 ? B.aso : 0;
       case 'f1': return pct >= 1 ? B.f1 : pct >= 0.9 ? B.f1_90 : 0;
       case 'f2': return pct >= 1 ? B.f2 : pct >= 0.9 ? B.f2_90 : 0;
       case 'pcon': return pct >= 1 ? B.pcon : 0;
-      case 'meat': return val >= POLICY.meat ? B.meat : 0;
+      case 'meat': return val >= P.meat ? B.meat : 0;
     }
     return 0;
   }
@@ -464,7 +476,7 @@ var KPI = (function () {
   function buildModel(state) {
     var mcp = state.mcp, tg = state.target, sl = state.sales;
     var to = sl.to || ymd(new Date()), y = +to.slice(0, 4), m = +to.slice(5, 7);
-    var wd = workdays(y, m, POLICY.holidays), elapsed = wd.filter(function (k) { return k <= to; }).length;
+    var PL = policyFor(to.slice(0, 7)), wd = workdays(y, m, PL.holidays), elapsed = wd.filter(function (k) { return k <= to; }).length;
     var byPos = {};
     mcp.outlets.forEach(function (o) {
       var B = byPos[o[1]] || (byPos[o[1]] = { off: 0, on: 0, callsOff: 0, callsOn: 0 });
@@ -484,13 +496,13 @@ var KPI = (function () {
       var lppc = S.lppcPC ? S.lppcLines / S.lppcPC : 0, meat = S.meatPC ? S.meatLines / S.meatPC : 0;
       var k = {
         turnover: RUm.noTea ? { a: S.sales - (S.teaS || 0), t: (tp.target || 0) - teaT(tp), tea: S.teaS || 0, teaT: teaT(tp) } : { a: S.sales, t: tp.target || 0 },
-        pcbt: { a: S.pcbt, t: Math.round(B.callsOff * POLICY.pcBtRate) },
-        lppc: { a: lppc, t: POLICY.lppc2, t1: POLICY.lppc1, lines: S.lppcLines, pc: S.lppcPC },
-        aso: { a: S.aso.length, t: Math.ceil((B.off + B.on) * POLICY.asoRate) },
-        f1: { a: S.f1.length, t: RUm.focus1Rate ? Math.ceil((RUm.f1Off ? B.off : B.off + B.on) * RUm.focus1Rate) : RUm.focus1, off: !!RUm.f1Off },
+        pcbt: { a: S.pcbt, t: Math.round(B.callsOff * PL.pcBtRate) },
+        lppc: { a: lppc, t: PL.lppc2, t1: PL.lppc1, lines: S.lppcLines, pc: S.lppcPC },
+        aso: { a: S.aso.length, t: Math.ceil((B.off + B.on) * PL.asoRate) },
+        f1: { a: S.f1.length, t: RUm.focus1Rate ? Math.ceil((RUm.f1Off ? B.off : B.off + B.on) * RUm.focus1Rate) : RUm.cv === 103 ? (state.f1t && state.f1t.pos && state.f1t.pos[p] ? Math.max(RUm.focus1Min || 0, state.f1t.pos[p]) : 0) : RUm.focus1, off: !!RUm.f1Off, min: RUm.focus1Min || 0 },
         f2: { a: S.f2.length, t: RUm.focus2 },
-        pcon: { a: S.pcon, t: Math.round(B.callsOn * POLICY.pcOnRate) },
-        meat: { a: meat, t: POLICY.meat, lines: S.meatLines, pc: S.meatPC }
+        pcon: { a: S.pcon, t: Math.round(B.callsOn * PL.pcOnRate) },
+        meat: { a: meat, t: PL.meat, lines: S.meatLines, pc: S.meatPC }
       };
       var cat = {}, tc = tp.cat || {}, sc = S.cat || {};
       for (var c1 in tc) cat[c1] = { a: 0, t: tc[c1] };
@@ -513,12 +525,16 @@ var KPI = (function () {
       if (isVacant) { ['nmcc', 'xot', 'm1', 'm2', 'm3'].forEach(function (g) { bonusProg[g].b = 0; }); bonusProg.kkm.b = 0; bonusProg.inelig = 'Vị trí trống / NV nghỉ việc trong kỳ chương trình: không xét thưởng'; }
       bonusProg.total = kkB + bonusProg.nmcc.b + bonusProg.xot.b + bonusProg.m1.b + bonusProg.m2.b + bonusProg.m3.b;
       var total = 0;
-      for (var kk in k) { var o = k[kk]; o.p = o.t ? o.a / o.t : 0; o.b = bonusOf(kk, o.p, o.a); total += o.b; }
+      if (PL.cv === 103) { var tHp = ((state.targetHE || {}).pos || {})[p] || {}, tOp = ((state.targetO || {}).pos || {})[p] || {}; k.turnover.tHE = (tHp.target || 0) - teaT(tHp); k.turnover.tO = (tOp.target || 0) - teaT(tOp); k.turnover.lv = 0; }
+      for (var kk in k) { var o = k[kk]; o.p = o.t ? o.a / o.t : 0; o.b = bonusOf(kk, o.p, o.a, PL, o); total += o.b; }
+      if (PL.cv === 103) { var T0 = k.turnover; T0.lv = T0.tO && T0.a >= T0.tO ? 3 : T0.tHE && T0.a >= T0.tHE ? 2 : T0.p >= 1 ? 1 : 0; }
       return { ob: S.ob || null, os: S.os || null, prog: bonusProg, sm: mp.sm || '', hAso: S.ha || {}, hier: hier, cat: cat, grp: S.grp || {}, act: S.act || [], pcAll: S.pcAll || 0, ord: S.ord || {}, pos: p, short: p.replace(/^.*\./, ''), name: name, prev: prev, ss: ss, k: k, bonus: total,
         outlets: { off: B.off, on: B.on, callsOff: B.callsOff, callsOn: B.callsOn }, daily: S.daily, offMcpSales: S.offMcpSales,
         nwo: S.nw || {}, covered: { aso: S.aso, f1: S.f1, f2: S.f2, rd: S.rd || [], tea: S.tea || S.f1 || [] }, kx: S.kx || null, pl: S.pl || null, kd: S.kd || {}, stt: S.stt || null, hv: S.hv || {}, cb: S.cb || {}, gk: S.gk || {}, bnr: S.bn || {}, cbd: S.cbd || {}, fd: S.fd || {}, mdd: S.mdd || {}, cbo2: S.cbo2 || {}, cbc: S.cbc || {}, cb3: S.cb3 || null, pcd: S.pcd || {}, f1d: S.f1d || {}, f2d: S.f2d || {}, dmi: S.dmi || {}, od: S.od || {}, cap: S.cap || {}, ol: S.ol || [], tet: S.tet, tetk: S.tetk || {} || {} };
     });
-    if (RUm.cv >= 37) { var tA = 0, tT = 0; reps.forEach(function (r) { tA += r.k.turnover.a; tT += r.k.turnover.t; }); var nppP = tT ? tA / tT : 0, T0 = (state.target0 && state.target0.pos) || tg.pos, TN = tg.pos || T0; /* HMP + Meat: chỉ tiêu mới nhất (anh Khoa 15/12); vượt CT tổng + Gia vị: CT 01/12 */
+    if (RUm.cv === 103) { var qA = 0, qT = 0; reps.forEach(function (r) { qA += r.k.turnover.a; qT += r.k.turnover.t; }); var qN = qT ? qA / qT : 0, Q0 = (state.target0 && state.target0.pos) || tg.pos;
+      reps.forEach(function (r) { var t0p = Q0[r.pos] || {}, t0 = (t0p.target || 0) - teaT(t0p), a = r.k.turnover.a, p0 = t0 ? a / t0 : 0, vac = /vacant/i.test(r.name), ov = !vac && qN >= PL.ovr.npp && p0 > PL.ovr.min ? Math.min(PL.ovr.cap, Math.round(PL.ovr.rate * (a - t0))) : 0; r.ovr = { npp: qN, t0: t0, a: a, p0: p0, b: ov }; }); }
+    else if (RUm.cv >= 37) { var tA = 0, tT = 0; reps.forEach(function (r) { tA += r.k.turnover.a; tT += r.k.turnover.t; }); var nppP = tT ? tA / tT : 0, T0 = (state.target0 && state.target0.pos) || tg.pos, TN = tg.pos || T0; /* HMP + Meat: chỉ tiêu mới nhất (anh Khoa 15/12); vượt CT tổng + Gia vị: CT 01/12 */
       var hA = 0, hT = 0; reps.forEach(function (r) { hA += ((sl.pos[r.pos] || {}).b12 || {}).hs || 0; hT += hpcT(TN[r.pos] || {}); }); var nppH = hT ? hA / hT : 0;
       reps.forEach(function (r) { var t0p = T0[r.pos] || {}, tNp = TN[r.pos] || {}, t0 = (t0p.target || 0) - teaT(t0p), a = r.k.turnover.a, p0 = t0 ? a / t0 : 0, vac = /vacant/i.test(r.name);
         var ov = !vac && nppP >= 1 && p0 > 1.03 ? Math.min(2000000, Math.round(0.02 * (a - t0))) : 0;
@@ -526,10 +542,10 @@ var KPI = (function () {
         var mT = (tNp.cat || {})['Processed Meats'] || 0, mS = Y.ms || 0, mP = mT ? mS / mT : 0, mN = Y.ma.length, ml = mN >= 80 ? 3 : mN >= 60 ? 2 : mN >= 40 ? 1 : 0, mb = !vac && mP >= 0.9 && ml ? Math.min(B12.meatCap, mN * B12.meatR[ml - 1][1]) : 0;
         var gT = 0, gh = t0p.h || {}; for (var gk in gh) { var gq = gk.split('\u0001'); if (gq[0] === 'Seasoning' && B12.gvObj.test(gq[2] || '')) gT += gh[gk]; } var gS = Y.gs || 0, gP = gT ? gS / gT : 0, gN = Math.floor((Y.gc || 0) + 1e-9), gb = !vac && gP >= 1 ? Math.min(B12.gvCap, gN * B12.gvR) : 0;
         r.p12 = { npp: nppP, t0: t0, p0: p0, ovr: ov, hpc: { cases: Y.hc, n: hcN, lvl: hl, b: hb, a: hS, t: hT0, p: hP, npp: nppH }, meat: { n: mN, lvl: ml, b: mb, list: Y.ma, a: mS, t: mT, p: mP }, gv: { cases: Y.gc || 0, n: gN, b: gb, a: gS, t: gT, p: gP }, total: ov + hb + mb + gb }; }); }
-    return { bd: sl.bd || null, reps: reps, to: to, from: sl.from, month: m, year: y, workdays: wd, elapsed: elapsed, total: wd.length, policy: POLICY, rules: RUm, targetOk: tgOk, targetMonth: tg.month || '' };
+    return { bd: sl.bd || null, reps: reps, to: to, from: sl.from, month: m, year: y, workdays: wd, elapsed: elapsed, total: wd.length, policy: PL, rules: RUm, targetOk: tgOk, targetMonth: tg.month || '' };
   }
 
   function fullMcp(m) { if (!m || !m.nw || !m.nw.length) return m; var o = {}; for (var k in m) o[k] = m[k]; o.outlets = m.outlets.concat(m.nw); o.nw = []; o.full = true; return o; }
-  return { B12: B12, isTea: isTea, parseRt: parseRt, fullMcp: fullMcp, rulesFor: rulesFor, TET: TET, HVG: HVG, hvgFor: hvgFor, parseTocs: parseTocs, parseHV: parseHV, parseCTKH: parseCTKH, parseHVB: parseHVB, parseCombo: parseCombo, parsePG: parsePG, parseCap: parseCap, parseTbdk: parseTbdk, parseTbbh: parseTbbh, parseTbpbi: parseTbpbi, parseVsch: parseVsch, parseVhis: parseVhis, CAPMAP: CAPMAP, GKS: GKS, salesMonth: salesMonth, parseHistory: parseHistory, BONUS: BONUS, parseKKM: parseKKM, detectType: detectType, parseMeatAD: parseMeatAD, parseTBTL: parseTBTL, parseLich: parseLich, parseMCP: parseMCP, parseTarget: parseTarget, computeSales: computeSales, buildModel: buildModel, POLICY: POLICY, ymd: ymd };
+  return { B12: B12, isTea: isTea, parseRt: parseRt, fullMcp: fullMcp, rulesFor: rulesFor, TET: TET, HVG: HVG, hvgFor: hvgFor, parseTocs: parseTocs, parseHV: parseHV, parseCTKH: parseCTKH, parseHVB: parseHVB, parseCombo: parseCombo, parsePG: parsePG, parseCap: parseCap, parseTbdk: parseTbdk, parseTbbh: parseTbbh, parseTbpbi: parseTbpbi, parseVsch: parseVsch, parseVhis: parseVhis, CAPMAP: CAPMAP, GKS: GKS, salesMonth: salesMonth, parseHistory: parseHistory, BONUS: BONUS, parseKKM: parseKKM, detectType: detectType, parseMeatAD: parseMeatAD, parseTBTL: parseTBTL, parseLich: parseLich, parseMCP: parseMCP, parseTarget: parseTarget, computeSales: computeSales, buildModel: buildModel, POLICY: POLICY, POLICY03: POLICY03, policyFor: policyFor, ymd: ymd };
 })();
 if (typeof module !== 'undefined') module.exports = KPI;
